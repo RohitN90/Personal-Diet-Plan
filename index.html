@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rohit's 90-Day Shred Plan</title>
+    <link rel="icon" type="image/png" href="./cooking.png">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+/* ===== DARK THEME (default) ===== */
+:root {
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --surface2: #1a1a1a;
+  --border: #222222;
+  --accent: #e8ff00;
+  --accent2: #ff6b35;
+  --accent3: #00d4ff;
+  --text: #f0f0f0;
+  --muted: #666;
+  --green: #39ff14;
+  --red: #ff4444;
+  --hero-bg1: #0a0a0a;
+  --hero-bg2: #111;
+  --callout-bg: rgba(232,255,0,0.05);
+  --callout-border: rgba(232,255,0,0.2);
+  --total-row-bg: #1a1a1a;
+  --day-hover: #333;
+  --shadow: none;
+}
+
+  /* ===== LIGHT THEME ===== */
+  [data-theme="light"] {
+    --bg: #f5f5f0;
+    --surface: #ffffff;
+    --surface2: #ebebе6;
+    --surface2: #e8e8e2;
+    --border: #d0d0c8;
+    --accent: #5a7a00;
+    --accent2: #c94e1a;
+    --accent3: #006fa8;
+    --text: #1a1a1a;
+    --muted: #777;
+    --green: #2a8c00;
+    --red: #cc0000;
+    --hero-bg1: #1a1a2e;
+    --hero-bg2: #16213e;
+    --callout-bg: rgba(90,122,0,0.06);
+    --callout-border: rgba(90,122,0,0.25);
+    --total-row-bg: #e8e8e2;
+    --day-hover: #ccc;
+    --shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+  /* Telugu font override */
+  body.telugu, body.telugu * {
+    font-family: 'Noto Sans Telugu', 'DM Sans', sans-serif !important;
+  }
+  body.telugu .hero h1,
+  body.telugu .week-num,
+  body.telugu .day-num,
+  body.telugu .phase-num,
+  body.telugu .section-title,
+  body.telugu .bamt,
+  body.telugu .value {
+    font-family: 'Bebas Neue', sans-serif !important;
+  }
+
+  /* ===== CONTROL BAR ===== */
+  .control-bar {
+    position: fixed;
+    top: 12px;
+    right: 16px;
+    z-index: 999;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    padding: 7px 14px;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: 'Space Mono', monospace;
+    color: var(--text);
+    transition: all 0.2s;
+    box-shadow: var(--shadow);
+    white-space: nowrap;
+  }
+  .toggle-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .toggle-btn .icon { font-size: 14px; }
+
+  /* Theme toggle pill */
+  .theme-pill {
+    width: 40px;
+    height: 22px;
+    background: var(--border);
+    border-radius: 11px;
+    position: relative;
+    transition: background 0.3s;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    flex-shrink: 0;
+  }
+  .theme-pill::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: var(--accent);
+    border-radius: 50%;
+    top: 1px;
+    left: 1px;
+    transition: transform 0.3s;
+  }
+  [data-theme="light"] .theme-pill::after { transform: translateX(18px); }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--hero-bg1) 0%, var(--hero-bg2) 50%, var(--hero-bg1) 100%);
+    border-bottom: 2px solid var(--accent);
+    padding: 48px 32px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  [data-theme="light"] .hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #1a1a2e 100%); }
+  [data-theme="light"] .hero .hero-tag,
+  [data-theme="light"] .hero h1,
+  [data-theme="light"] .hero .hero-sub { color: #f0f0f0 !important; }
+  [data-theme="light"] .hero h1 span { color: #e8ff00 !important; }
+  [data-theme="light"] .stats-bar .stat-chip { background: #222; border-color: #333; }
+  [data-theme="light"] .stats-bar .label { color: #999; }
+
+  .hero::before {
+    content: 'SHRED';
+    position: absolute;
+    right: -20px;
+    top: -10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 180px;
+    color: rgba(232,255,0,0.04);
+    letter-spacing: -5px;
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 8vw, 80px);
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 8px;
+    color: #f0f0f0;
+  }
+  .hero h1 span { color: #e8ff00; }
+  .hero-sub {
+    font-size: 14px;
+    color: #aaa;
+    font-family: 'Space Mono', monospace;
+    margin-bottom: 32px;
+  }
+
+  /* ===== STATS BAR ===== */
+  .stats-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .stat-chip {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: background 0.3s, border-color 0.3s;
+    box-shadow: var(--shadow);
+  }
+  .stat-chip .label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .stat-chip .value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+  .stat-chip .value.orange { color: var(--accent2); }
+  .stat-chip .value.blue { color: var(--accent3); }
+  .stat-chip .value.green { color: var(--green); }
+
+  /* ===== TABS ===== */
+  .tabs-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 20px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ===== SECTIONS ===== */
+  .section { display: none; padding: 32px 24px; max-width: 1100px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .section-desc { font-size: 13px; color: var(--muted); margin-bottom: 28px; font-family: 'Space Mono', monospace; }
+
+  /* ===== WEEK HEADER ===== */
+  .week-block { margin-bottom: 40px; }
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .week-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .week-info { flex: 1; }
+  .week-title { font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+  .week-focus { font-size: 12px; color: var(--muted); font-family: 'Space Mono', monospace; }
+  .week-budget {
+    background: var(--surface2);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px 18px;
+    text-align: right;
+    box-shadow: var(--shadow);
+  }
+  .week-budget .bamt { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--accent); }
+  .week-budget .blabel { font-size: 10px; color: var(--muted); font-family: 'Space Mono', monospace; letter-spacing: 1px; }
+
+  /* ===== DAY CARD ===== */
+  .days-grid { display: grid; gap: 14px; }
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s, background 0.3s, box-shadow 0.3s;
+    box-shadow: var(--shadow);
+  }
+  .day-card:hover { border-color: var(--day-hover); }
+  .day-header {
+    background: var(--surface2);
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.3s;
+  }
+  .day-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--accent2);
+    line-height: 1;
+    min-width: 40px;
+  }
+  .day-name { font-size: 13px; font-weight: 600; flex: 1; }
+  .day-cals { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); }
+  .day-arrow { color: var(--muted); font-size: 12px; transition: transform 0.3s; }
+  .day-card.open .day-arrow { transform: rotate(180deg); }
+  .day-body { display: none; padding: 18px; }
+  .day-card.open .day-body { display: block; }
+
+  /* ===== MEAL ROW ===== */
+  .meal-row {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .meal-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .meal-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding-top: 3px;
+  }
+  .meal-label.breakfast { color: var(--accent); }
+  .meal-label.lunch { color: var(--accent2); }
+  .meal-label.dinner { color: var(--accent3); }
+  .meal-name { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+  .meal-macros { display: flex; gap: 10px; flex-wrap: wrap; }
+  .macro-pill {
+    background: var(--surface2);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-family: 'Space Mono', monospace;
+    transition: background 0.3s;
+  }
+  .macro-pill.p { color: var(--green); }
+  .macro-pill.c { color: var(--accent3); }
+  .macro-pill.f { color: var(--accent); }
+  .macro-pill.cal { color: var(--accent2); }
+
+  /* ===== DAY TOTALS ===== */
+  .day-totals {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    margin-top: 14px; padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .total-chip {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-family: 'Space Mono', monospace;
+    transition: background 0.3s;
+  }
+  .total-chip span { font-weight: 700; }
+  .total-chip.prot span { color: var(--green); }
+  .total-chip.fibs span { color: var(--accent); }
+  .total-chip.cals span { color: var(--accent2); }
+
+  /* ===== RECIPE / SAUCE CARDS ===== */
+  .recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 8px; }
+  .recipe-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    transition: background 0.3s, border-color 0.3s;
+    box-shadow: var(--shadow);
+  }
+  .recipe-card h4 { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 1px; color: var(--accent2); margin-bottom: 6px; }
+  .recipe-card .rcal { font-size: 11px; font-family: 'Space Mono', monospace; color: var(--muted); margin-bottom: 10px; }
+  .recipe-card ul { list-style: none; margin-bottom: 10px; }
+  .recipe-card ul li { font-size: 13px; color: var(--text); padding: 3px 0; opacity: 0.85; }
+  .recipe-card ul li::before { content: '→ '; color: var(--accent); }
+  .recipe-card .method { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* ===== BUDGET TABLE ===== */
+  .budget-table { width: 100%; border-collapse: collapse; margin-bottom: 28px; }
+  .budget-table th {
+    background: var(--surface2);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .budget-table td { padding: 12px 16px; font-size: 13px; border-bottom: 1px solid var(--border); }
+  .budget-table tr:last-child td { border-bottom: none; }
+  .budget-table .amt { font-family: 'Space Mono', monospace; color: var(--accent); font-weight: 700; }
+  .budget-table .note { font-size: 11px; color: var(--muted); }
+  .total-row { background: var(--total-row-bg); }
+  .total-row td { font-weight: 700; font-family: 'Space Mono', monospace; font-size: 14px; }
+
+  /* ===== TIPS ===== */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .tip-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    transition: background 0.3s, border-color 0.3s;
+    box-shadow: var(--shadow);
+  }
+  .tip-card .tip-icon { font-size: 28px; margin-bottom: 10px; }
+  .tip-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .tip-card p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* ===== PHASES ===== */
+  .progress-phases { display: grid; gap: 16px; }
+  .phase-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 20px;
+    align-items: start;
+    transition: background 0.3s, border-color 0.3s;
+    box-shadow: var(--shadow);
+  }
+  .phase-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    line-height: 1;
+    color: var(--surface2);
+    -webkit-text-stroke: 2px var(--accent);
+  }
+  .phase-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .phase-days { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--accent); letter-spacing: 2px; margin-bottom: 10px; }
+  .phase-body { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  /* ===== CALLOUT ===== */
+  .callout {
+    background: var(--callout-bg);
+    border: 1px solid var(--callout-border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    color: var(--text);
+    transition: background 0.3s;
+  }
+  .callout strong { color: var(--accent); }
+
+  /* ===== LANG hidden/shown ===== */
+  .lang-en { display: inline; }
+  .lang-te { display: none; }
+  body.telugu .lang-en { display: none; }
+  body.telugu .lang-te { display: inline; }
+
+  /* block-level lang elements */
+  .lang-en-block { display: block; }
+  .lang-te-block { display: none; }
+  body.telugu .lang-en-block { display: none; }
+  body.telugu .lang-te-block { display: block; }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 600px) {
+    .hero { padding: 32px 16px 28px; }
+    .section { padding: 24px 14px; }
+    .tabs-wrap { padding: 0 8px; }
+    .tab-btn { padding: 14px 10px; font-size: 9px; letter-spacing: 1px; }
+    .meal-row { grid-template-columns: 70px 1fr; }
+    .phase-card { grid-template-columns: 1fr; }
+    .phase-num { font-size: 36px; }
+    .control-bar { top: 8px; right: 8px; gap: 6px; }
+    .toggle-btn { padding: 6px 10px; font-size: 10px; }
+  }
+    </style>
+  </head>
+  <body>
+
+    <!-- ===== CONTROL BAR ===== -->
+    <div class="control-bar">
+      <button class="toggle-btn" onclick="toggleTheme()" id="theme-btn">
+        <span class="icon">☀️</span>
+        <span class="lang-en">Light</span>
+        <span class="lang-te">లైట్</span>
+        <div class="theme-pill" id="theme-pill"></div>
+      </button>
+      <button class="toggle-btn" onclick="toggleLang()" id="lang-btn">
+        <span class="icon">🔤</span>
+        <span id="lang-label">తెలుగు</span>
+      </button>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <div class="hero">
+      <div class="hero-tag">
+        <span class="lang-en">90-Day Transformation · Rohit Vardhan · 2026</span>
+        <span class="lang-te">90-రోజుల పరివర్తన · రోహిత్ వర్ధన్ · 2026</span>
+      </div>
+      <h1>
+        <span class="lang-en-block">FAT LOSS &<br><span>MUSCLE GAIN</span></span>
+        <span class="lang-te-block">కొవ్వు తగ్గించడం &<br><span>కండరాల పెరుగుదల</span></span>
+      </h1>
+      <div class="hero-sub">
+        <span class="lang-en">Age 33 · 80kg → V-Taper Shredded · 168cm</span>
+        <span class="lang-te">వయసు 33 · 80kg → వి-టేపర్ బాడీ · 168cm</span>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-chip">
+          <span class="label"><span class="lang-en">Daily Calories</span><span class="lang-te">రోజువారీ కేలరీలు</span></span>
+          <span class="value">1800 kcal</span>
+        </div>
+        <div class="stat-chip">
+          <span class="label"><span class="lang-en">Daily Protein</span><span class="lang-te">రోజువారీ ప్రొటీన్</span></span>
+          <span class="value green">90g+</span>
+        </div>
+        <div class="stat-chip">
+          <span class="label"><span class="lang-en">Daily Fiber</span><span class="lang-te">రోజువారీ ఫైబర్</span></span>
+          <span class="value orange">25g+</span>
+        </div>
+        <div class="stat-chip">
+          <span class="label"><span class="lang-en">Meals / Day</span><span class="lang-te">భోజనాలు / రోజు</span></span>
+          <span class="value blue">3</span>
+        </div>
+        <div class="stat-chip">
+          <span class="label"><span class="lang-en">Plan Duration</span><span class="lang-te">ప్లాన్ వ్యవధి</span></span>
+          <span class="value"><span class="lang-en">30 Days</span><span class="lang-te">30 రోజులు</span></span>
+        </div>
+        <div class="stat-chip">
+          <span class="label"><span class="lang-en">Goal</span><span class="lang-te">లక్ష్యం</span></span>
+          <span class="value orange"><span class="lang-en">V-Taper</span><span class="lang-te">వి-టేపర్</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TABS ===== -->
+    <div class="tabs-wrap">
+      <button class="tab-btn active" onclick="switchTab('plan',this)">
+        📋 <span class="lang-en">30-Day Plan</span><span class="lang-te">30-రోజుల ప్లాన్</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('sauces',this)">
+        🥗 <span class="lang-en">Sauces & Recipes</span><span class="lang-te">సాస్ & వంటకాలు</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('budget',this)">
+        💰 <span class="lang-en">Weekly Budget</span><span class="lang-te">వారపు బడ్జెట్</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('tips',this)">
+        ⚡ <span class="lang-en">Tips & Rules</span><span class="lang-te">చిట్కాలు & నియమాలు</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('phases',this)">
+        🏆 <span class="lang-en">90-Day Phases</span><span class="lang-te">90-రోజుల దశలు</span>
+      </button>
+    </div>
+
+    <!-- ======================== PLAN SECTION ======================== -->
+    <div class="section active" id="tab-plan">
+      <div class="section-title">
+        <span class="lang-en">30-Day Meal Plan</span>
+        <span class="lang-te">30-రోజుల భోజన ప్లాన్</span>
+      </div>
+      <div class="section-desc">
+        <span class="lang-en">Click any day to expand · Repeat this cycle 3× for 90 days</span>
+        <span class="lang-te">ఏ రోజైనా క్లిక్ చేయండి · 90 రోజులకు ఈ చక్రాన్ని 3× పునరావృతం చేయండి</span>
+      </div>
+
+      <div class="callout">
+        <strong>🔥 <span class="lang-en">Air Fryer Note:</span><span class="lang-te">ఎయిర్ ఫ్రయర్ గమనిక:</span></strong>
+        <span class="lang-en">All "fried" preparations below use the air fryer at 180–200°C. This cuts oil to just 1 tsp (≈40 kcal) vs pan-frying (≈120+ kcal). This alone saves ~250–300 kcal/day on cooking.</span>
+        <span class="lang-te">దిగువ అన్ని "వేయించిన" తయారీలు 180–200°C వద్ద ఎయిర్ ఫ్రయర్ ఉపయోగిస్తాయి. ఇది నూనె 1 చిన్న చెంచా (≈40 kcal) మాత్రమే అవుతుంది, పాన్ ఫ్రయింగ్ కంటే (≈120+ kcal). ఇది రోజువారీ వంట్లో ~250–300 kcal ఆదా చేస్తుంది.</span>
+      </div>
+
+      <!-- WEEK 1 -->
+      <div class="week-block">
+        <div class="week-header">
+          <div class="week-num">W1</div>
+          <div class="week-info">
+            <div class="week-title">
+              <span class="lang-en">Foundation Week — Establishing the Routine</span>
+              <span class="lang-te">పునాది వారం — దినచర్య ఏర్పాటు</span>
+            </div>
+            <div class="week-focus">
+              <span class="lang-en">Days 1–7 · Focus: High protein breakfast lock-in, light dinners</span>
+              <span class="lang-te">రోజులు 1–7 · దృష్టి: అధిక ప్రొటీన్ అల్పాహారం, తేలికైన రాత్రి భోజనాలు</span>
+            </div>
+          </div>
+          <div class="week-budget">
+            <div class="bamt">₹820</div>
+            <div class="blabel"><span class="lang-en">Est. Weekly Budget</span><span class="lang-te">వారపు బడ్జెట్</span></div>
+          </div>
+        </div>
+        <div class="days-grid">
+
+          <!-- DAY 1 -->
+          <div class="day-card" id="d1">
+            <div class="day-header" onclick="toggleDay('d1')">
+              <div class="day-num">01</div>
+              <div class="day-name">
+                <span class="lang-en">Monday · Egg Oats Bowl + Chicken Rice Bowl + Paneer Roll</span>
+                <span class="lang-te">సోమవారం · గుడ్డు ఓట్స్ బౌల్ + చికెన్ రైస్ బౌల్ + పన్నీర్ రోల్</span>
+              </div>
+              <div class="day-cals">~1790 kcal</div>
+              <div class="day-arrow">▼</div>
+            </div>
+            <div class="day-body">
+              <div class="meal-row">
+                <div class="meal-label breakfast"><span class="lang-en">Breakfast</span><span class="lang-te">అల్పాహారం</span></div>
+                <div>
+                  <div class="meal-name">
+                    <span class="lang-en">Masala Scrambled Eggs (3 eggs) + Oats Porridge (50g oats, water, banana)</span>
+                    <span class="lang-te">మసాలా స్క్రాంబుల్డ్ గుడ్లు (3 గుడ్లు) + ఓట్స్ జావ (50g ఓట్స్, నీరు, అరటి)</span>
+                  </div>
+                  <div class="meal-macros">
+                    <span class="macro-pill p">Protein: 31g</span><span class="macro-pill c">Carbs: 52g</span>
+                    <span class="macro-pill f">Fiber: 7g</span><span class="macro-pill cal">~490 kcal</span>
+                  </div>
+                </div>
+              </div>
+              <div class="meal-row">
+                <div class="meal-label lunch"><span class="lang-en">Lunch</span><span class="lang-te">మధ్యాహ్న భోజనం</span></div>
+                <div>
+                  <div class="meal-name">
+                    <span class="lang-en">Grilled Chicken Breast Rice Bowl (150g chicken, 100g rice, cucumber, tomato, onion, lemon dressing)</span>
+                    <span class="lang-te">గ్రిల్డ్ చికెన్ రైస్ బౌల్ (150g చికెన్, 100g అన్నం, దోసకాయ, టమాటో, ఉల్లిపాయ, నిమ్మ సాస్)</span>
+                  </div>
+                  <div class="meal-macros">
+                    <span class="macro-pill p">Protein: 36g</span><span class="macro-pill c">Carbs: 58g</span>
+                    <span class="macro-pill f">Fiber: 8g</span><span class="macro-pill cal">~670 kcal</span>
+                  </div>
+                </div>
+              </div>
+              <div class="meal-row">
+                <div class="meal-label dinner"><span class="lang-en">Dinner</span><span class="lang-te">రాత్రి భోజనం</span></div>
+                <div>
+                  <div class="meal-name">
+                    <span class="lang-en">Paneer Roti Roll (100g paneer, 2 small rotis, onion, mint chutney)</span>
+                    <span class="lang-te">పన్నీర్ రోటి రోల్ (100g పన్నీర్, 2 చిన్న రోటీలు, ఉల్లిపాయ, పుదీనా చట్నీ)</span>
+                  </div>
+                  <div class="meal-macros">
+                    <span class="macro-pill p">Protein: 24g</span><span class="macro-pill c">Carbs: 42g</span>
+                    <span class="macro-pill f">Fiber: 10g</span><span class="macro-pill cal">~630 kcal</span>
+                  </div>
+                </div>
+              </div>
+              <div class="day-totals">
+                <div class="total-chip prot">Protein: <span>91g</span></div>
+                <div class="total-chip fibs">Fiber: <span>25g</span></div>
+                <div class="total-chip cals">Calories: <span>~1790</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DAY 2 -->
+          <div class="day-card" id="d2">
+            <div class="day-header" onclick="toggleDay('d2')">
+              <div class="day-num">02</div>
+              <div class="day-name">
+                <span class="lang-en">Tuesday · Overnight Oats + Rajma Rice Bowl + Soya Stir-Fry Roti</span>
+                <span class="lang-te">మంగళవారం · రాత్రిపూట ఓట్స్ + రాజ్మా రైస్ బౌల్ + సోయా రోటి</span>
+              </div>
+              <div class="day-cals">~1780 kcal</div>
+              <div class="day-arrow">▼</div>
+            </div>
+            <div class="day-body">
+              <div class="meal-row">
+                <div class="meal-label breakfast"><span class="lang-en">Breakfast</span><span class="lang-te">అల్పాహారం</span></div>
+                <div>
+                  <div class="meal-name">
+                    <span class="lang-en">Overnight Oats (60g oats, 200ml milk, chia seeds 10g, banana, honey 1tsp)</span>
+                    <span class="lang-te">రాత్రిపూట ఓట్స్ (60g ఓట్స్, 200ml పాలు, చియా విత్తనాలు 10g, అరటి, తేనె 1 చెంచా)</span>
+                  </div>
+                  <div class="meal-macros">
+                    <span class="macro-pill p">Protein: 18g</span><span class="macro-pill c">Carbs: 62g</span>
+                    <span class="macro-pill f">Fiber: 9g</span><span class="macro-pill cal">~430 kcal</span>
+                  </div>
+                </div>
+              </div>
+              <div class="meal-row">
+                <div class="meal-label lunch"><span class="lang-en">Lunch</span><span class="lang-te">మధ్యాహ్న భోజనం</span></div>
+                <div>
+                  <div class="meal-name">
+                    <span class="lang-en">Rajma Rice Bowl (150g cooked rajma, 100g rice, onion masala, low-fat curd 100g)</span>
+                    <span class="lang-te">రాజ్మా రైస్ బౌల్ (150g ఉడికించిన రాజ్మా, 100g అన్నం, ఉల్లి మసాలా, తక్కువ కొవ్వు పెరుగు 100g)</span>
+                  </div>
+                  <div class="meal-macros">
+                    <span class="macro-pill p">Protein: 28g</span><span class="macro-pill c">Carbs: 65g</span>
+                    <span class="macro-pill f">Fiber: 12g</span><span class="macro-pill cal">~660 kcal</span>
+                  </div>
+                </div>
+              </div>
+              <div class="meal-row">
+                <div class="meal-label dinner"><span class="lang-en">Dinner</span><span class="lang-te">రాత్రి భోజనం</span></div>
+                <div>
+                  <div class="meal-name">
+                    <span class="lang-en">Air-Fried Soya Chunks (75g dry) + 2 Whole Wheat Rotis + Tomato-Onion Salad</span>
+                    <span class="lang-te">ఎయిర్-ఫ్రైడ్ సోయా చంక్స్ (75g పొడి) + 2 గోధుమ రోటీలు + టమాటో-ఉల్లి సలాడ్</span>
+                  </div>
+                  <div class="meal-macros">
+                    <span class="macro-pill p">Protein: 36g</span><span class="macro-pill c">Carbs: 38g</span>
+                    <span class="macro-pill f">Fiber: 8g</span><span class="macro-pill cal">~690 kcal</span>
+                  </div>
+                </div>
+              </div>
+              <div class="day-totals">
+                <div class="total-chip prot">Protein: <span>82g</span></div>
+                <div class="total-chip fibs">Fiber: <span>29g</span></div>
+                <div class="total-chip cals">Calories: <span>~1780</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DAY 3 -->
+          <div class="day-card" id="d3">
+            <div class="day-header" onclick="toggleDay('d3')">
+              <div class="day-num">03</div>
+              <div class="day-name">
+                <span class="lang-en">Wednesday · Egg Sandwich + Chicken Salad + Paneer Rice Bowl</span>
+                <span class="lang-te">బుధవారం · గుడ్డు శాండ్విచ్ + చికెన్ సలాడ్ + పన్నీర్ రైస్ బౌల్</span>
+              </div>
+              <div class="day-cals">~1800 kcal</div>
+              <div class="day-arrow">▼</div>
+            </div>
+            <div class="day-body">
+              <div class="meal-row">
+                <div class="meal-label breakfast"><span class="lang-en">Breakfast</span><span class="lang-te">అల్పాహారం</span></div>
+                <div>
+                  <div class="meal-name">
+                    <span class="lang-en">Egg Sandwich — 3 eggs (scrambled), 2 whole wheat bread slices, tomato, spinach, mustard</span>
+                    <span class="lang-te">గుడ్డు శాండ్విచ్ — 3 గుడ్లు (స్క్రాంబుల్డ్), 2 గోధుమ రొట్టె ముక్కలు, టమాటో, పాలకూర, ఆవాలు</span>
+                  </div>
+                  <div class="meal-macros">
+                    <span class="macro-pill p">Protein: 28g</span><span class="macro-pill c">Carbs: 36g</span>
+                    <span class="macro-pill f">Fiber: 6g</span><span class="macro-pill cal">~460 kcal</span>
+                  </div>
+                </div>
+              </div>
+              <div class="meal-row">
+                <div class="meal-label lunch"><span class="lang-en">Lunch</span><span class="lang-te">మధ్యాహ్న భోజనం</span></div>
+                <div>
+                  <div class="meal-name">
+                    <span class="lang-en">Air-Grilled Chicken Salad (150g chicken, mixed veggies, corn, carrot, capsicum, lemon-garlic dressing)</span>
+                    <span class="lang-te">ఎయిర్-గ్రిల్డ్ చికెన్ సలాడ్ (150g చికెన్, మిక్స్ కూరగాయలు, మొక్కజొన్న, క్యారెట్, క్యాప్సికం, నిమ్మ-వెల్లుల్లి సాస్)</span>
+                  </div>
+                  <div class="meal-macros">
+                    <span class="macro-pill p">Protein: 38g</span><span class="macro-pill c">Carbs: 22g</span>
+                    <span class="macro-pill f">Fiber: 9g</span><span class="macro-pill cal">~580 kcal</span>
+                  </div>
+                </div>
+              </div>
+              <div class="meal-row">
+                <div class="meal-label dinner"><span class="lang-en">Dinner</span><span class="lang-te">రాత్రి భోజనం</span></div>
+                <div>
+                  <div class="meal-name">
+                    <span class="lang-en">Paneer Bhurji Rice Bowl (100g paneer, 100g rice, bell pepper, peas, masala)</span>
+                    <span class="lang-te">పన్నీర్ భుర్జి రైస్ బౌల్ (100g పన్నీర్, 100g అన్నం, క్యాప్సికం, పచ్చి బఠానీలు, మసాలా)</span>
+                  </div>
+                  <div class="meal-macros">
+                    <span class="macro-pill p">Protein: 26g</span><span class="macro-pill c">Carbs: 60g</span>
+                    <span class="macro-pill f">Fiber: 10g</span><span class="macro-pill cal">~760 kcal</span>
+                  </div>
+                </div>
+              </div>
+              <div class="day-totals">
+                <div class="total-chip prot">Protein: <span>92g</span></div>
+                <div class="total-chip fibs">Fiber: <span>25g</span></div>
+                <div class="total-chip cals">Calories: <span>~1800</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DAYS 4-7: Compact with Telugu -->
+          <div class="day-card" id="d4">
+            <div class="day-header" onclick="toggleDay('d4')">
+              <div class="day-num">04</div>
+              <div class="day-name">
+                <span class="lang-en">Thursday · Oats Egg Chilla + Soya Chunk Roti + Chicken Sandwich</span>
+                <span class="lang-te">గురువారం · ఓట్స్ గుడ్డు చిల్లా + సోయా రోటి + చికెన్ శాండ్విచ్</span>
+              </div>
+              <div class="day-cals">~1760 kcal</div><div class="day-arrow">▼</div>
+            </div>
+            <div class="day-body">
+              <div class="meal-row">
+                <div class="meal-label breakfast"><span class="lang-en">Breakfast</span><span class="lang-te">అల్పాహారం</span></div>
+                <div><div class="meal-name"><span class="lang-en">Oats + Egg Chilla (40g oats, 2 eggs, onion, green chilli, tomato) + low-fat curd</span><span class="lang-te">ఓట్స్ + గుడ్డు చిల్లా (40g ఓట్స్, 2 గుడ్లు, ఉల్లి, పచ్చి మిర్చి, టమాటో) + తక్కువ కొవ్వు పెరుగు</span></div><div class="meal-macros"><span class="macro-pill p">Protein: 29g</span><span class="macro-pill c">Carbs: 34g</span><span class="macro-pill f">Fiber: 6g</span><span class="macro-pill cal">~430 kcal</span></div></div>
+              </div>
+              <div class="meal-row">
+                <div class="meal-label lunch"><span class="lang-en">Lunch</span><span class="lang-te">మధ్యాహ్న భోజనం</span></div>
+                <div><div class="meal-name"><span class="lang-en">Soya Masala Roti Wrap (75g dry soya, 2 whole-wheat rotis, capsicum, onion, hung curd sauce)</span><span class="lang-te">సోయా మసాలా రోటి ర్యాప్ (75g పొడి సోయా, 2 రోటీలు, క్యాప్సికం, ఉల్లి, హంగ్ కర్డ్ సాస్)</span></div><div class="meal-macros"><span class="macro-pill p">Protein: 34g</span><span class="macro-pill c">Carbs: 45g</span><span class="macro-pill f">Fiber: 8g</span><span class="macro-pill cal">~640 kcal</span></div></div>
+              </div>
+              <div class="meal-row">
+                <div class="meal-label dinner"><span class="lang-en">Dinner</span><span class="lang-te">రాత్రి భోజనం</span></div>
+                <div><div class="meal-name"><span class="lang-en">Air-Fried Chicken Sandwich (150g chicken breast, 2 whole wheat bread, lettuce, tomato, mustard)</span><span class="lang-te">ఎయిర్-ఫ్రైడ్ చికెన్ శాండ్విచ్ (150g చికెన్, 2 గోధుమ రొట్టె, లెట్యూస్, టమాటో, ఆవాలు)</span></div><div class="meal-macros"><span class="macro-pill p">Protein: 42g</span><span class="macro-pill c">Carbs: 38g</span><span class="macro-pill f">Fiber: 8g</span><span class="macro-pill cal">~690 kcal</span></div></div>
+              </div>
+              <div class="day-totals"><div class="total-chip prot">Protein: <span>105g</span></div><div class="total-chip fibs">Fiber: <span>22g</span></div><div class="total-chip cals">Calories: <span>~1760</span></div></div>
+            </div>
+          </div>
+
+          <div class="day-card" id="d5">
+            <div class="day-header" onclick="toggleDay('d5')">
+              <div class="day-num">05</div>
+              <div class="day-name"><span class="lang-en">Friday · Boiled Egg Oats Bowl + Rajma Salad + Soya Paneer Roti</span><span class="lang-te">శుక్రవారం · ఉడికించిన గుడ్డు ఓట్స్ బౌల్ + రాజ్మా సలాడ్ + సోయా పన్నీర్ రోటి</span></div>
+              <div class="day-cals">~1800 kcal</div><div class="day-arrow">▼</div>
+            </div>
+            <div class="day-body">
+              <div class="meal-row"><div class="meal-label breakfast"><span class="lang-en">Breakfast</span><span class="lang-te">అల్పాహారం</span></div><div><div class="meal-name"><span class="lang-en">3 Boiled Eggs + Banana Oats Smoothie Bowl (50g oats, banana, 150ml milk, peanut butter 1tsp)</span><span class="lang-te">3 ఉడికించిన గుడ్లు + అరటి ఓట్స్ స్మూతీ బౌల్ (50g ఓట్స్, అరటి, 150ml పాలు, వేరుసెనగ వెన్న 1 చెంచా)</span></div><div class="meal-macros"><span class="macro-pill p">Protein: 33g</span><span class="macro-pill c">Carbs: 55g</span><span class="macro-pill f">Fiber: 7g</span><span class="macro-pill cal">~500 kcal</span></div></div></div>
+              <div class="meal-row"><div class="meal-label lunch"><span class="lang-en">Lunch</span><span class="lang-te">మధ్యాహ్న భోజనం</span></div><div><div class="meal-name"><span class="lang-en">Rajma Chickpea Salad (150g rajma cooked, cucumber, tomato, onion, lemon, chaat masala)</span><span class="lang-te">రాజ్మా సలాడ్ (150g ఉడికించిన రాజ్మా, దోసకాయ, టమాటో, ఉల్లి, నిమ్మ, చాట్ మసాలా)</span></div><div class="meal-macros"><span class="macro-pill p">Protein: 20g</span><span class="macro-pill c">Carbs: 40g</span><span class="macro-pill f">Fiber: 13g</span><span class="macro-pill cal">~520 kcal</span></div></div></div>
+              <div class="meal-row"><div class="meal-label dinner"><span class="lang-en">Dinner</span><span class="lang-te">రాత్రి భోజనం</span></div><div><div class="meal-name"><span class="lang-en">Soya + Paneer Stuffed Roti (50g soya, 80g paneer, 2 rotis, green chutney, onion rings)</span><span class="lang-te">సోయా + పన్నీర్ స్టఫ్డ్ రోటి (50g సోయా, 80g పన్నీర్, 2 రోటీలు, పచ్చి చట్నీ, ఉల్లి వలయాలు)</span></div><div class="meal-macros"><span class="macro-pill p">Protein: 38g</span><span class="macro-pill c">Carbs: 46g</span><span class="macro-pill f">Fiber: 8g</span><span class="macro-pill cal">~780 kcal</span></div></div></div>
+              <div class="day-totals"><div class="total-chip prot">Protein: <span>91g</span></div><div class="total-chip fibs">Fiber: <span>28g</span></div><div class="total-chip cals">Calories: <span>~1800</span></div></div>
+            </div>
+          </div>
+
+          <div class="day-card" id="d6">
+            <div class="day-header" onclick="toggleDay('d6')">
+              <div class="day-num">06</div>
+              <div class="day-name"><span class="lang-en">Saturday · Egg Roll + Chicken Bowl (Continental) + Rajma Soup</span><span class="lang-te">శనివారం · గుడ్డు రోల్ + చికెన్ బౌల్ (కాంటినెంటల్) + రాజ్మా సూప్</span></div>
+              <div class="day-cals">~1810 kcal</div><div class="day-arrow">▼</div>
+            </div>
+            <div class="day-body">
+              <div class="meal-row"><div class="meal-label breakfast"><span class="lang-en">Breakfast</span><span class="lang-te">అల్పాహారం</span></div><div><div class="meal-name"><span class="lang-en">Egg Frankie Roll (3 eggs, 2 whole wheat rotis, capsicum, onion, schezwan sauce light)</span><span class="lang-te">గుడ్డు ఫ్రాంకీ రోల్ (3 గుడ్లు, 2 గోధుమ రోటీలు, క్యాప్సికం, ఉల్లి, తేలికైన చెజ్వాన్ సాస్)</span></div><div class="meal-macros"><span class="macro-pill p">Protein: 30g</span><span class="macro-pill c">Carbs: 44g</span><span class="macro-pill f">Fiber: 7g</span><span class="macro-pill cal">~520 kcal</span></div></div></div>
+              <div class="meal-row"><div class="meal-label lunch"><span class="lang-en">Lunch</span><span class="lang-te">మధ్యాహ్న భోజనం</span></div><div><div class="meal-name"><span class="lang-en">Continental Grilled Chicken Bowl (150g chicken, zucchini, capsicum, air-roasted, herbs, lemon, 80g brown rice)</span><span class="lang-te">కాంటినెంటల్ గ్రిల్డ్ చికెన్ బౌల్ (150g చికెన్, జుకీని, క్యాప్సికం, మూలికలు, నిమ్మ, 80g బ్రౌన్ రైస్)</span></div><div class="meal-macros"><span class="macro-pill p">Protein: 40g</span><span class="macro-pill c">Carbs: 45g</span><span class="macro-pill f">Fiber: 10g</span><span class="macro-pill cal">~720 kcal</span></div></div></div>
+              <div class="meal-row"><div class="meal-label dinner"><span class="lang-en">Dinner</span><span class="lang-te">రాత్రి భోజనం</span></div><div><div class="meal-name"><span class="lang-en">Spiced Rajma Soup (150g rajma, tomato, onion, ginger, masala) + 1 roti</span><span class="lang-te">మసాలా రాజ్మా సూప్ (150g రాజ్మా, టమాటో, ఉల్లి, అల్లం, మసాలా) + 1 రోటి</span></div><div class="meal-macros"><span class="macro-pill p">Protein: 22g</span><span class="macro-pill c">Carbs: 38g</span><span class="macro-pill f">Fiber: 11g</span><span class="macro-pill cal">~570 kcal</span></div></div></div>
+              <div class="day-totals"><div class="total-chip prot">Protein: <span>92g</span></div><div class="total-chip fibs">Fiber: <span>28g</span></div><div class="total-chip cals">Calories: <span>~1810</span></div></div>
+            </div>
+          </div>
+
+          <div class="day-card" id="d7">
+            <div class="day-header" onclick="toggleDay('d7')">
+              <div class="day-num">07</div>
+              <div class="day-name"><span class="lang-en">Sunday · Overnight Oats + Paneer Salad + Soya Chicken Rice Bowl</span><span class="lang-te">ఆదివారం · రాత్రిపూట ఓట్స్ + పన్నీర్ సలాడ్ + సోయా చికెన్ రైస్ బౌల్</span></div>
+              <div class="day-cals">~1800 kcal</div><div class="day-arrow">▼</div>
+            </div>
+            <div class="day-body">
+              <div class="meal-row"><div class="meal-label breakfast"><span class="lang-en">Breakfast</span><span class="lang-te">అల్పాహారం</span></div><div><div class="meal-name"><span class="lang-en">Overnight Oats with Mango/Papaya (60g oats, 200ml milk, fruit, chia 10g, flaxseed 1tsp)</span><span class="lang-te">మామిడి/బొప్పాయితో రాత్రిపూట ఓట్స్ (60g ఓట్స్, 200ml పాలు, పండు, చియా 10g, అవిసె గింజలు 1 చెంచా)</span></div><div class="meal-macros"><span class="macro-pill p">Protein: 16g</span><span class="macro-pill c">Carbs: 68g</span><span class="macro-pill f">Fiber: 10g</span><span class="macro-pill cal">~440 kcal</span></div></div></div>
+              <div class="meal-row"><div class="meal-label lunch"><span class="lang-en">Lunch</span><span class="lang-te">మధ్యాహ్న భోజనం</span></div><div><div class="meal-name"><span class="lang-en">Paneer Tikka Salad (100g paneer marinated air-fried, mixed greens, cucumber, tomato, hung curd dressing)</span><span class="lang-te">పన్నీర్ టిక్కా సలాడ్ (100g మెరినేటెడ్ ఎయిర్-ఫ్రైడ్ పన్నీర్, మిక్స్ ఆకుకూరలు, దోసకాయ, టమాటో, హంగ్ కర్డ్ సాస్)</span></div><div class="meal-macros"><span class="macro-pill p">Protein: 28g</span><span class="macro-pill c">Carbs: 16g</span><span class="macro-pill f">Fiber: 8g</span><span class="macro-pill cal">~540 kcal</span></div></div></div>
+              <div class="meal-row"><div class="meal-label dinner"><span class="lang-en">Dinner</span><span class="lang-te">రాత్రి భోజనం</span></div><div><div class="meal-name"><span class="lang-en">Soya Chicken Combo Rice Bowl (50g soya + 100g chicken, 80g rice, mixed stir-fry veg)</span><span class="lang-te">సోయా చికెన్ కాంబో రైస్ బౌల్ (50g సోయా + 100g చికెన్, 80g అన్నం, మిక్స్ కూరగాయలు)</span></div><div class="meal-macros"><span class="macro-pill p">Protein: 54g</span><span class="macro-pill c">Carbs: 50g</span><span class="macro-pill f">Fiber: 9g</span><span class="macro-pill cal">~820 kcal</span></div></div></div>
+              <div class="day-totals"><div class="total-chip prot">Protein: <span>98g</span></div><div class="total-chip fibs">Fiber: <span>27g</span></div><div class="total-chip cals">Calories: <span>~1800</span></div></div>
+            </div>
+          </div>
+
+        </div>
+      </div><!-- end week 1 -->
+
+      <!-- WEEKS 2-4: abbreviated with Telugu labels -->
+      <div class="week-block">
+        <div class="week-header">
+          <div class="week-num">W2</div>
+          <div class="week-info">
+            <div class="week-title"><span class="lang-en">Variety Week — New Combos, Same Discipline</span><span class="lang-te">వైవిధ్య వారం — కొత్త కాంబోలు, అదే క్రమశిక్షణ</span></div>
+            <div class="week-focus"><span class="lang-en">Days 8–14 · Focus: Continental variations, higher satiety lunches</span><span class="lang-te">రోజులు 8–14 · దృష్టి: కాంటినెంటల్ వైవిధ్యాలు, అధిక సంతృప్తి మధ్యాహ్న భోజనాలు</span></div>
+          </div>
+          <div class="week-budget"><div class="bamt">₹850</div><div class="blabel"><span class="lang-en">Est. Weekly Budget</span><span class="lang-te">వారపు బడ్జెట్</span></div></div>
+        </div>
+        <div class="days-grid" id="week2-days">
+          <!-- Days 8-14 generated by JS -->
+        </div>
+      </div>
+
+      <div class="week-block">
+        <div class="week-header">
+          <div class="week-num">W3</div>
+          <div class="week-info">
+            <div class="week-title"><span class="lang-en">Intensity Week — Protein Max, Carb Cycling</span><span class="lang-te">తీవ్రత వారం — గరిష్ఠ ప్రొటీన్, కార్బ్ సైక్లింగ్</span></div>
+            <div class="week-focus"><span class="lang-en">Days 15–21 · Focus: Slightly lower carb evenings, max protein density</span><span class="lang-te">రోజులు 15–21 · దృష్టి: తక్కువ కార్బ్ సాయంత్రాలు, గరిష్ఠ ప్రొటీన్</span></div>
+          </div>
+          <div class="week-budget"><div class="bamt">₹830</div><div class="blabel"><span class="lang-en">Est. Weekly Budget</span><span class="lang-te">వారపు బడ్జెట్</span></div></div>
+        </div>
+        <div class="days-grid" id="week3-days"></div>
+      </div>
+
+      <div class="week-block">
+        <div class="week-header">
+          <div class="week-num">W4</div>
+          <div class="week-info">
+            <div class="week-title"><span class="lang-en">Peak Week — Highest Protein, Leaner Dinners</span><span class="lang-te">పీక్ వీక్ — అత్యధిక ప్రొటీన్, తేలికైన రాత్రి భోజనాలు</span></div>
+            <div class="week-focus"><span class="lang-en">Days 22–30 · Focus: Dinners go salad/soup heavy, lunch is the main fuel</span><span class="lang-te">రోజులు 22–30 · దృష్టి: రాత్రి సలాడ్/సూప్ ఎక్కువగా, లంచ్ ప్రధాన ఇంధనం</span></div>
+          </div>
+          <div class="week-budget"><div class="bamt">₹870</div><div class="blabel"><span class="lang-en">Est. Weekly Budget</span><span class="lang-te">వారపు బడ్జెట్</span></div></div>
+        </div>
+        <div class="days-grid" id="week4-days"></div>
+      </div>
+
+    </div><!-- end plan section -->
+
+    <!-- ======================== SAUCES SECTION ======================== -->
+    <div class="section" id="tab-sauces">
+      <div class="section-title"><span class="lang-en">Low-Calorie Sauces & Dressings</span><span class="lang-te">తక్కువ కేలరీల సాస్ & డ్రెస్సింగ్‌లు</span></div>
+      <div class="section-desc"><span class="lang-en">All homemade · Under 50 kcal per serving · Air-fryer friendly</span><span class="lang-te">అన్నీ ఇంట్లో తయారు చేసినవి · 50 kcal కంటే తక్కువ · ఎయిర్-ఫ్రయర్ అనుకూలం</span></div>
+      <div class="recipe-grid">
+
+        <div class="recipe-card">
+          <h4><span class="lang-en">Lemon-Garlic Dressing</span><span class="lang-te">నిమ్మ-వెల్లుల్లి డ్రెస్సింగ్</span></h4>
+          <div class="rcal"><span class="lang-en">~25 kcal per serving · For: Chicken Salads, Rice Bowls</span><span class="lang-te">~25 kcal సర్వింగ్‌కు · చికెన్ సలాడ్‌లకు, రైస్ బౌల్‌లకు</span></div>
+          <ul>
+            <li><span class="lang-en">Lemon juice — 2 tbsp</span><span class="lang-te">నిమ్మరసం — 2 టేబుల్ స్పూన్</span></li>
+            <li><span class="lang-en">Garlic — 2 cloves, minced</span><span class="lang-te">వెల్లుల్లి — 2 రెబ్బలు, తరిగిన</span></li>
+            <li><span class="lang-en">Mustard — 1 tsp</span><span class="lang-te">ఆవాలు — 1 చెంచా</span></li>
+            <li><span class="lang-en">Black pepper, salt</span><span class="lang-te">నల్ల మిరియాలు, ఉప్పు</span></li>
+            <li><span class="lang-en">Chilli flakes — pinch</span><span class="lang-te">మిర్చి పొడి — కొంచెం</span></li>
+          </ul>
+          <div class="method"><span class="lang-en">Whisk all together. No oil needed. Keeps 3 days in fridge. Great on any salad or bowl.</span><span class="lang-te">అన్నీ కలపండి. నూనె అవసరం లేదు. 3 రోజులు ఫ్రిజ్‌లో ఉంటుంది. ఏ సలాడ్‌కైనా చక్కగా సరిపోతుంది.</span></div>
+        </div>
+
+        <div class="recipe-card">
+          <h4><span class="lang-en">Mint-Coriander Chutney</span><span class="lang-te">పుదీనా-కొత్తిమీర చట్నీ</span></h4>
+          <div class="rcal"><span class="lang-en">~15 kcal per serving · For: Rolls, Rotis, Sandwiches</span><span class="lang-te">~15 kcal సర్వింగ్‌కు · రోల్‌లకు, రోటీలకు, శాండ్విచ్‌లకు</span></div>
+          <ul>
+            <li><span class="lang-en">Fresh mint — 1 cup</span><span class="lang-te">తాజా పుదీనా — 1 కప్</span></li>
+            <li><span class="lang-en">Coriander — 1 cup</span><span class="lang-te">కొత్తిమీర — 1 కప్</span></li>
+            <li><span class="lang-en">Green chilli — 1–2</span><span class="lang-te">పచ్చి మిర్చి — 1–2</span></li>
+            <li><span class="lang-en">Garlic — 2 cloves</span><span class="lang-te">వెల్లుల్లి — 2 రెబ్బలు</span></li>
+            <li><span class="lang-en">Lemon juice — 1 tbsp</span><span class="lang-te">నిమ్మరసం — 1 టేబుల్ స్పూన్</span></li>
+          </ul>
+          <div class="method"><span class="lang-en">Blend with minimal water. No oil. Store in fridge up to 5 days.</span><span class="lang-te">తక్కువ నీటితో రుబ్బండి. నూనె వద్దు. 5 రోజులు ఫ్రిజ్‌లో ఉంచవచ్చు.</span></div>
+        </div>
+
+        <div class="recipe-card">
+          <h4><span class="lang-en">Hung Curd Dressing</span><span class="lang-te">హంగ్ కర్డ్ డ్రెస్సింగ్</span></h4>
+          <div class="rcal"><span class="lang-en">~40 kcal per serving · For: Paneer dishes, Wraps</span><span class="lang-te">~40 kcal సర్వింగ్‌కు · పన్నీర్ వంటకాలకు, ర్యాప్‌లకు</span></div>
+          <ul>
+            <li><span class="lang-en">Low-fat curd — 100g (hung for 1hr)</span><span class="lang-te">తక్కువ కొవ్వు పెరుగు — 100g (1 గంట వేలాడించిన)</span></li>
+            <li><span class="lang-en">Garlic powder — ½ tsp</span><span class="lang-te">వెల్లుల్లి పొడి — ½ చెంచా</span></li>
+            <li><span class="lang-en">Lemon juice — 1 tsp</span><span class="lang-te">నిమ్మరసం — 1 చెంచా</span></li>
+            <li><span class="lang-en">Chaat masala — ¼ tsp</span><span class="lang-te">చాట్ మసాలా — ¼ చెంచా</span></li>
+          </ul>
+          <div class="method"><span class="lang-en">Mix hung curd with spices. Protein-rich dressing. Doubles as a dip.</span><span class="lang-te">హంగ్ కర్డ్‌ను మసాలాలతో కలపండి. ప్రొటీన్ అధికం. డిప్‌గా కూడా వాడవచ్చు.</span></div>
+        </div>
+
+        <div class="recipe-card">
+          <h4><span class="lang-en">Spicy Tomato Salsa</span><span class="lang-te">మసాలా టమాటో సల్సా</span></h4>
+          <div class="rcal"><span class="lang-en">~20 kcal per serving · For: Rice Bowls, Sandwiches</span><span class="lang-te">~20 kcal సర్వింగ్‌కు · రైస్ బౌల్‌లకు, శాండ్విచ్‌లకు</span></div>
+          <ul>
+            <li><span class="lang-en">Tomato — 2, finely chopped</span><span class="lang-te">టమాటో — 2, చిన్నగా తరిగిన</span></li>
+            <li><span class="lang-en">Onion — ½, finely chopped</span><span class="lang-te">ఉల్లిపాయ — ½, చిన్నగా తరిగిన</span></li>
+            <li><span class="lang-en">Green chilli, coriander, lemon, salt</span><span class="lang-te">పచ్చి మిర్చి, కొత్తిమీర, నిమ్మ, ఉప్పు</span></li>
+          </ul>
+          <div class="method"><span class="lang-en">Mix all raw. No cooking. Keeps 2 days. Adds flavor + fiber with zero extra calories.</span><span class="lang-te">అన్నీ పచ్చిగా కలపండి. వంట అవసరం లేదు. 2 రోజులు ఉంటుంది. జీరో అదనపు కేలరీలతో రుచి + ఫైబర్ పెరుగుతుంది.</span></div>
+        </div>
+
+        <div class="recipe-card">
+          <h4><span class="lang-en">Soy-Lime Asian Dressing</span><span class="lang-te">సోయా-నిమ్మ ఆసియా డ్రెస్సింగ్</span></h4>
+          <div class="rcal"><span class="lang-en">~30 kcal per serving · For: Soya Bowls, Stir-fry</span><span class="lang-te">~30 kcal సర్వింగ్‌కు · సోయా బౌల్‌లకు, స్టర్-ఫ్రైకు</span></div>
+          <ul>
+            <li><span class="lang-en">Low-sodium soy sauce — 1 tbsp</span><span class="lang-te">తక్కువ సోడియం సోయా సాస్ — 1 టేబుల్ స్పూన్</span></li>
+            <li><span class="lang-en">Lime juice — 1 tbsp</span><span class="lang-te">నిమ్మరసం — 1 టేబుల్ స్పూన్</span></li>
+            <li><span class="lang-en">Garlic, ginger, honey, chilli flakes</span><span class="lang-te">వెల్లుల్లి, అల్లం, తేనె, మిర్చి పొడి</span></li>
+          </ul>
+          <div class="method"><span class="lang-en">Mix well. Great for soya chunks, paneer, or chicken stir-fry bowls.</span><span class="lang-te">బాగా కలపండి. సోయా, పన్నీర్ లేదా చికెన్ స్టర్-ఫ్రై బౌల్‌లకు అద్భుతంగా ఉంటుంది.</span></div>
+        </div>
+
+        <div class="recipe-card">
+          <h4><span class="lang-en">Mustard-Herb Sandwich Spread</span><span class="lang-te">ఆవాలు-మూలికల శాండ్విచ్ స్ప్రెడ్</span></h4>
+          <div class="rcal"><span class="lang-en">~20 kcal per tbsp · For: Sandwiches, Rolls</span><span class="lang-te">~20 kcal టేబుల్ స్పూన్‌కు · శాండ్విచ్‌లకు, రోల్‌లకు</span></div>
+          <ul>
+            <li><span class="lang-en">Yellow mustard — 2 tsp</span><span class="lang-te">పసుపు ఆవాలు — 2 చెంచాలు</span></li>
+            <li><span class="lang-en">Low-fat curd — 2 tbsp</span><span class="lang-te">తక్కువ కొవ్వు పెరుగు — 2 టేబుల్ స్పూన్</span></li>
+            <li><span class="lang-en">Dried herbs, garlic powder, lemon</span><span class="lang-te">ఎండిన మూలికలు, వెల్లుల్లి పొడి, నిమ్మ</span></li>
+          </ul>
+          <div class="method"><span class="lang-en">Mix and spread on bread. Saves 80–100 kcal vs regular mayo per sandwich.</span><span class="lang-te">కలిపి రొట్టెపై పూయండి. మామూలు మయోనైజ్‌తో పోలిస్తే శాండ్విచ్‌కు 80–100 kcal ఆదా అవుతుంది.</span></div>
+        </div>
+
+        <div class="recipe-card">
+          <h4><span class="lang-en">Air Fryer Marinade (Chicken/Paneer)</span><span class="lang-te">ఎయిర్ ఫ్రయర్ మెరినేడ్ (చికెన్/పన్నీర్)</span></h4>
+          <div class="rcal"><span class="lang-en">~35 kcal per use · For: All grilled items</span><span class="lang-te">~35 kcal వినియోగానికి · అన్ని గ్రిల్డ్ వస్తువులకు</span></div>
+          <ul>
+            <li><span class="lang-en">Low-fat curd — 3 tbsp</span><span class="lang-te">తక్కువ కొవ్వు పెరుగు — 3 టేబుల్ స్పూన్</span></li>
+            <li><span class="lang-en">Ginger-garlic paste — 1 tsp</span><span class="lang-te">అల్లం-వెల్లుల్లి పేస్ట్ — 1 చెంచా</span></li>
+            <li><span class="lang-en">Turmeric, red chilli powder, lemon, salt</span><span class="lang-te">పసుపు, ఎర్ర మిర్చి పొడి, నిమ్మ, ఉప్పు</span></li>
+          </ul>
+          <div class="method"><span class="lang-en">Marinate 30 min. Air fry at 190°C for 12–15 min. Crispy outside, juicy inside — zero extra oil needed.</span><span class="lang-te">30 నిమిషాలు మెరినేట్ చేయండి. 190°C వద్ద 12–15 నిమిషాలు ఎయిర్ ఫ్రై చేయండి. వెలుపల క్రిస్పీగా, లోపల రసమయంగా — అదనపు నూనె అవసరం లేదు.</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ======================== BUDGET SECTION ======================== -->
+    <div class="section" id="tab-budget">
+      <div class="section-title"><span class="lang-en">Weekly & Monthly Budget</span><span class="lang-te">వారపు & నెలవారీ బడ్జెట్</span></div>
+      <div class="section-desc"><span class="lang-en">All estimates based on your provided pricing</span><span class="lang-te">మీరు అందించిన ధరల ఆధారంగా అంచనాలు</span></div>
+
+      <div class="callout">
+        <strong><span class="lang-en">Budget Philosophy:</span><span class="lang-te">బడ్జెట్ తత్వం:</span></strong>
+        <span class="lang-en">Chicken and eggs are your most cost-efficient protein sources. Soya chunks are the cheapest protein per gram. Rajma is the best fiber+protein combo per rupee. Paneer is premium — use 100g portions on alternate days.</span>
+        <span class="lang-te">చికెన్ మరియు గుడ్లు మీ అత్యంత సాశ్రయ ప్రొటీన్ వనరులు. సోయా చంక్స్ గ్రాముకు అత్యంత చౌకైన ప్రొటీన్. రాజ్మా రూపాయికి అత్యుత్తమ ఫైబర్+ప్రొటీన్ కాంబో. పన్నీర్ ప్రీమియం — ప్రతి రోజు వదిలి 100g వాడండి.</span>
+      </div>
+
+      <table class="budget-table">
+        <thead>
+          <tr>
+            <th><span class="lang-en">Ingredient</span><span class="lang-te">పదార్థం</span></th>
+            <th><span class="lang-en">Your Price</span><span class="lang-te">మీ ధర</span></th>
+            <th><span class="lang-en">Weekly Need</span><span class="lang-te">వారపు అవసరం</span></th>
+            <th><span class="lang-en">Weekly Cost</span><span class="lang-te">వారపు వ్యయం</span></th>
+            <th><span class="lang-en">Protein / ₹</span><span class="lang-te">ప్రొటీన్ / ₹</span></th>
+            <th><span class="lang-en">Notes</span><span class="lang-te">గమనికలు</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="lang-en">Chicken Breast</span><span class="lang-te">చికెన్ బ్రెస్ట్</span></td>
+            <td class="amt">₹100 / 300g</td>
+            <td><span class="lang-en">900g–1050g (3–4 packs)</span><span class="lang-te">900g–1050g (3–4 ప్యాకెట్లు)</span></td>
+            <td class="amt">₹300–₹333</td>
+            <td>~90g per ₹100</td>
+            <td class="note"><span class="lang-en">Buy whole week, freeze. Primary protein source.</span><span class="lang-te">వారం మొత్తం కొనుగోలు చేసి ఫ్రీజ్ చేయండి. ప్రధాన ప్రొటీన్ వనరు.</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang-en">Eggs</span><span class="lang-te">గుడ్లు</span></td>
+            <td class="amt">₹7 / egg</td>
+            <td><span class="lang-en">18–21 eggs</span><span class="lang-te">18–21 గుడ్లు</span></td>
+            <td class="amt">₹126–₹147</td>
+            <td>~6g per ₹7</td>
+            <td class="note"><span class="lang-en">Breakfast essential every day. Best protein per ₹.</span><span class="lang-te">ప్రతిరోజూ అల్పాహారంలో అవసరం. ₹కు అత్యుత్తమ ప్రొటీన్.</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang-en">Soya Chunks</span><span class="lang-te">సోయా చంక్స్</span></td>
+            <td class="amt">₹30 / 100g</td>
+            <td><span class="lang-en">300–400g dry</span><span class="lang-te">300–400g పొడి</span></td>
+            <td class="amt">₹90–₹120</td>
+            <td>~52g per ₹30</td>
+            <td class="note"><span class="lang-en">Best protein per ₹. Expands 3x when soaked.</span><span class="lang-te">₹కు అత్యుత్తమ ప్రొటీన్. నానబెట్టినప్పుడు 3x పెరుగుతుంది.</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang-en">Paneer</span><span class="lang-te">పన్నీర్</span></td>
+            <td class="amt">₹105 / 200g</td>
+            <td><span class="lang-en">400–600g (2–3 packs)</span><span class="lang-te">400–600g (2–3 ప్యాకెట్లు)</span></td>
+            <td class="amt">₹210–₹315</td>
+            <td>~25g per ₹105</td>
+            <td class="note"><span class="lang-en">Premium cost. Alternate day use.</span><span class="lang-te">ప్రీమియం ధర. ప్రతి రోజు వదిలి వాడండి.</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang-en">Rajma</span><span class="lang-te">రాజ్మా</span></td>
+            <td class="amt">₹75 / 500g</td>
+            <td><span class="lang-en">500g dry</span><span class="lang-te">500g పొడి</span></td>
+            <td class="amt">₹75</td>
+            <td>~44g per ₹75</td>
+            <td class="note"><span class="lang-en">Buy in bulk. Soak overnight. Cheapest fiber source.</span><span class="lang-te">భారీగా కొనండి. రాత్రిపూట నానబెట్టండి. అత్యంత చౌకైన ఫైబర్ వనరు.</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang-en">Oats</span><span class="lang-te">ఓట్స్</span></td>
+            <td class="amt">₹175 / 400g</td>
+            <td><span class="lang-en">400g (lasts full week)</span><span class="lang-te">400g (వారం మొత్తం సరిపోతుంది)</span></td>
+            <td class="amt">₹175</td>
+            <td>~25g per 100g</td>
+            <td class="note"><span class="lang-en">One pack per week. Breakfast staple. High fiber.</span><span class="lang-te">వారానికి ఒక ప్యాకెట్. అల్పాహారం ప్రధాన ఆహారం. అధిక ఫైబర్.</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang-en">Vegetables (misc)</span><span class="lang-te">కూరగాయలు (వివిధ)</span></td>
+            <td><span class="lang-en">Market rate</span><span class="lang-te">మార్కెట్ ధర</span></td>
+            <td><span class="lang-en">Tomato, onion, spinach, capsicum, cucumber</span><span class="lang-te">టమాటో, ఉల్లి, పాలకూర, క్యాప్సికం, దోసకాయ</span></td>
+            <td class="amt">₹80–₹120</td>
+            <td>—</td>
+            <td class="note"><span class="lang-en">Buy 3x/week, fresh. Fiber powerhouses.</span><span class="lang-te">వారానికి 3 సార్లు, తాజాగా కొనండి. ఫైబర్ పవర్‌హౌస్‌లు.</span></td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="3"><span class="lang-en">WEEKLY TOTAL (average)</span><span class="lang-te">వారపు మొత్తం (సగటు)</span></td>
+            <td class="amt" style="color:var(--accent);font-size:18px;">₹830–₹940</td>
+            <td colspan="2" style="color:var(--muted);font-size:12px;"><span class="lang-en">Budget range based on paneer usage</span><span class="lang-te">పన్నీర్ వినియోగం ఆధారంగా బడ్జెట్ పరిధి</span></td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="3"><span class="lang-en">MONTHLY TOTAL (30 days)</span><span class="lang-te">నెలవారీ మొత్తం (30 రోజులు)</span></td>
+            <td class="amt" style="color:var(--accent2);font-size:18px;">₹3,300–₹3,800</td>
+            <td colspan="2" style="color:var(--muted);font-size:12px;"><span class="lang-en">~₹110–₹126 per day for all 3 meals</span><span class="lang-te">3 భోజనాలకు రోజుకు ~₹110–₹126</span></td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="3"><span class="lang-en">90-DAY PLAN TOTAL (3 cycles)</span><span class="lang-te">90-రోజుల ప్లాన్ మొత్తం (3 చక్రాలు)</span></td>
+            <td class="amt" style="color:var(--green);font-size:18px;">₹9,900–₹11,400</td>
+            <td colspan="2" style="color:var(--muted);font-size:12px;"><span class="lang-en">Full transformation budget</span><span class="lang-te">పూర్తి పరివర్తన బడ్జెట్</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="section-title" style="font-size:24px;margin-top:16px;"><span class="lang-en">Budget Hacks 💡</span><span class="lang-te">బడ్జెట్ చిట్కాలు 💡</span></div>
+      <div class="tips-grid" style="margin-top:12px;">
+        <div class="tip-card">
+          <div class="tip-icon">🐔</div>
+          <h4><span class="lang-en">Buy Chicken in Bulk</span><span class="lang-te">చికెన్ భారీగా కొనండి</span></h4>
+          <p><span class="lang-en">Buy 1kg at once from local butcher. Clean, portion into 150g bags and freeze. Saves daily market trips and avoids impulse buys.</span><span class="lang-te">స్థానిక కసాయి నుండి ఒకేసారి 1kg కొనండి. శుభ్రం చేసి 150g సంచులలో పెట్టి ఫ్రీజ్ చేయండి. రోజువారీ మార్కెట్ యాత్రలు తగ్గుతాయి.</span></p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">🫘</div>
+          <h4><span class="lang-en">Soak Rajma in Advance</span><span class="lang-te">రాజ్మాను ముందే నానబెట్టండి</span></h4>
+          <p><span class="lang-en">Soak 500g every Sunday night. Pressure cook Monday morning. Refrigerate. Use for 4–5 days across lunches/dinners.</span><span class="lang-te">ప్రతి ఆదివారం రాత్రి 500g నానబెట్టండి. సోమవారం ఉదయం కుక్కర్‌లో ఉడికించండి. 4–5 రోజులు వాడవచ్చు.</span></p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">🥣</div>
+          <h4><span class="lang-en">Prep Overnight Oats Sunday</span><span class="lang-te">ఆదివారం రాత్రిపూట ఓట్స్ తయారు చేయండి</span></h4>
+          <p><span class="lang-en">Make 3 jars of overnight oats every Sunday night. Ready for Mon/Tue/Wed mornings. Saves time on working days.</span><span class="lang-te">ప్రతి ఆదివారం రాత్రి 3 జార్లలో రాత్రిపూట ఓట్స్ తయారు చేయండి. సోమ/మంగళ/బుధవారం ఉదయాలకు సిద్ధంగా ఉంటాయి.</span></p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">🧊</div>
+          <h4><span class="lang-en">Soya Chunks — Buy in Bulk</span><span class="lang-te">సోయా చంక్స్ — భారీగా కొనండి</span></h4>
+          <p><span class="lang-en">Soya lasts 6–12 months. Buy 500g–1kg pack from wholesale or Amazon. Cost drops to ~₹20/100g at scale.</span><span class="lang-te">సోయా 6–12 నెలలు నిల్వ ఉంటుంది. హోల్‌సేల్ లేదా అమేజాన్ నుండి 500g–1kg ప్యాకెట్ కొనండి. ధర ~₹20/100gకు తగ్గుతుంది.</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== TIPS SECTION ======================== -->
+    <div class="section" id="tab-tips">
+      <div class="section-title"><span class="lang-en">Rules & Tips</span><span class="lang-te">నియమాలు & చిట్కాలు</span></div>
+      <div class="section-desc"><span class="lang-en">Follow these to maximize your V-taper results in 90 days</span><span class="lang-te">90 రోజులలో వి-టేపర్ ఫలితాలు గరిష్ఠంగా పొందేందుకు ఇవి అనుసరించండి</span></div>
+      <div class="tips-grid">
+
+        <div class="tip-card">
+          <div class="tip-icon">⏰</div>
+          <h4><span class="lang-en">Meal Timing for Your Schedule</span><span class="lang-te">మీ షెడ్యూల్‌కు భోజన సమయం</span></h4>
+          <p><span class="lang-en"><strong>Breakfast:</strong> 9:00–9:30 AM before leaving.<br><strong>Lunch:</strong> 1:00–2:00 PM at office.<br><strong>Dinner:</strong> 8:00–8:30 PM after reaching home. No eating after 9:30 PM.</span><span class="lang-te"><strong>అల్పాహారం:</strong> బయలుదేరే ముందు 9:00–9:30 AM.<br><strong>మధ్యాహ్న భోజనం:</strong> కార్యాలయంలో 1:00–2:00 PM.<br><strong>రాత్రి భోజనం:</strong> ఇంటికి వచ్చిన తర్వాత 8:00–8:30 PM. 9:30 PM తర్వాత తినవద్దు.</span></p>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-icon">🔥</div>
+          <h4><span class="lang-en">Air Fryer Usage Rules</span><span class="lang-te">ఎయిర్ ఫ్రయర్ వినియోగ నియమాలు</span></h4>
+          <p><span class="lang-en">Use 1 tsp oil max per cooking session. Preheat 3 min at 180°C. Chicken: 190°C for 12–15 min. Paneer: 180°C for 8–10 min. Soya: 200°C for 10 min after soaking.</span><span class="lang-te">వంట సెషన్‌కు గరిష్ఠం 1 చెంచా నూనె వాడండి. 180°C వద్ద 3 నిమిషాలు ప్రీహీట్ చేయండి. చికెన్: 190°C వద్ద 12–15 నిమిషాలు. పన్నీర్: 180°C వద్ద 8–10 నిమిషాలు. సోయా: నానబెట్టిన తర్వాత 200°C వద్ద 10 నిమిషాలు.</span></p>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-icon">💧</div>
+          <h4><span class="lang-en">Hydration is Non-Negotiable</span><span class="lang-te">హైడ్రేషన్ తప్పనిసరి</span></h4>
+          <p><span class="lang-en">Drink 3–4 litres of water daily. Start with 500ml on waking up. Water increases satiety, aids fat metabolism, and prevents muscle cramps.</span><span class="lang-te">రోజుకు 3–4 లీటర్ల నీరు తాగండి. లేచిన వెంటనే 500ml తో ప్రారంభించండి. నీరు సంతృప్తిని పెంచుతుంది, కొవ్వు జీవక్రియకు సహాయపడుతుంది, కండర నొప్పులను నివారిస్తుంది.</span></p>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-icon">🌅</div>
+          <h4><span class="lang-en">Morning Ritual (Before Breakfast)</span><span class="lang-te">ఉదయ నిత్యకృత్యం (అల్పాహారానికి ముందు)</span></h4>
+          <p><span class="lang-en">Wake up → drink 1 glass warm water with lemon → wait 20 min → eat breakfast. This boosts metabolism by ~10% for the first 2 hours.</span><span class="lang-te">లేవడం → నిమ్మతో 1 గ్లాసు వెచ్చని నీరు తాగడం → 20 నిమిషాలు వేచి ఉండటం → అల్పాహారం తినడం. ఇది మొదటి 2 గంటలలో జీవక్రియను ~10% పెంచుతుంది.</span></p>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-icon">🥗</div>
+          <h4><span class="lang-en">Salad Fiber Rule</span><span class="lang-te">సలాడ్ ఫైబర్ నియమం</span></h4>
+          <p><span class="lang-en">Every lunch and dinner should have at least 1 raw vegetable component. This ensures fiber hits 25g daily without relying only on oats and rajma.</span><span class="lang-te">ప్రతి మధ్యాహ్న భోజనం మరియు రాత్రి భోజనంలో కనీసం 1 పచ్చి కూరగాయ భాగం ఉండాలి. ఇది ఓట్స్ మరియు రాజ్మాపై మాత్రమే ఆధారపడకుండా రోజువారీ 25g ఫైబర్ సాధిస్తుంది.</span></p>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-icon">🍚</div>
+          <h4><span class="lang-en">Rice Portion Control</span><span class="lang-te">అన్నం పరిమాణ నియంత్రణ</span></h4>
+          <p><span class="lang-en">Max 100g uncooked rice per meal. Prefer brown rice over white. Never eat rice at dinner on Low-Carb days (Weeks 3–4 dinner pattern).</span><span class="lang-te">భోజనానికి గరిష్ఠం 100g ముడి అన్నం. వీలైనంత వరకు బ్రౌన్ రైస్ ఇష్టపడండి. తక్కువ కార్బ్ రోజులలో రాత్రి భోజనంలో అన్నం తినవద్దు (వారాలు 3–4 రాత్రి నమూనా).</span></p>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-icon">🥩</div>
+          <h4><span class="lang-en">Protein First Rule</span><span class="lang-te">ప్రొటీన్ ముందు నియమం</span></h4>
+          <p><span class="lang-en">At every meal, eat your protein source first (eggs, chicken, paneer, soya). Then carbs. This regulates blood sugar and keeps you fuller longer.</span><span class="lang-te">ప్రతి భోజనంలో మీ ప్రొటీన్ వనరును ముందు తినండి (గుడ్లు, చికెన్, పన్నీర్, సోయా). తర్వాత కార్బోహైడ్రేట్లు. ఇది రక్తంలో చక్కెరను నియంత్రిస్తుంది మరియు మిమ్మల్ని ఎక్కువ సేపు నిండుగా ఉంచుతుంది.</span></p>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-icon">😴</div>
+          <h4><span class="lang-en">Sleep: Your Secret Weapon</span><span class="lang-te">నిద్ర: మీ రహస్య ఆయుధం</span></h4>
+          <p><span class="lang-en">7–8 hours of sleep is mandatory for fat loss. Growth hormone peaks during deep sleep — this is when muscle is built. Sleep before 11:30 PM.</span><span class="lang-te">కొవ్వు తగ్గించడానికి 7–8 గంటల నిద్ర తప్పనిసరి. గ్రోత్ హార్మోన్ లోతైన నిద్రలో గరిష్ఠంగా ఉంటుంది — అప్పుడే కండరాలు నిర్మించబడతాయి. 11:30 PM కంటే ముందు నిద్రపోండి.</span></p>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-icon">🏋️</div>
+          <h4><span class="lang-en">Exercise to Complement This Plan</span><span class="lang-te">ఈ ప్లాన్‌ను పూర్తి చేసే వ్యాయామం</span></h4>
+          <p><span class="lang-en">3–4 days/week of strength training. Pull-ups, rows, shoulder press for V-taper width. Add 20–30 min cardio on 2 non-gym days. Walking 8000 steps counts.</span><span class="lang-te">వారానికి 3–4 రోజులు స్ట్రెంత్ ట్రెయినింగ్. వి-టేపర్ వెడల్పుకు పుల్-అప్స్, రో, షోల్డర్ ప్రెస్. 2 నాన్-జిమ్ రోజులలో 20–30 నిమిషాల కార్డియో. 8000 అడుగులు నడవడం కూడా పని చేస్తుంది.</span></p>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-icon">📦</div>
+          <h4><span class="lang-en">Meal Prep for Office Days</span><span class="lang-te">కార్యాలయ రోజులకు భోజన తయారీ</span></h4>
+          <p><span class="lang-en">Pack lunch the night before. Overnight oats = ready breakfast, no morning stress. Carry 2 boiled eggs as emergency office snacks if needed.</span><span class="lang-te">ముందు రాత్రే లంచ్ ప్యాక్ చేయండి. రాత్రిపూట ఓట్స్ = సిద్ధంగా ఉన్న అల్పాహారం, ఉదయం ఒత్తిడి లేదు. అవసరమైతే 2 ఉడికించిన గుడ్లను ఎమర్జెన్సీ స్నాక్‌గా తీసుకెళ్ళండి.</span></p>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-icon">🚫</div>
+          <h4><span class="lang-en">What to Avoid</span><span class="lang-te">ఏమి నివారించాలి</span></h4>
+          <p><span class="lang-en">No fried food, no maida bread, no packaged biscuits, no sugary drinks. At canteen: choose grilled over fried, skip the curry gravy. Chai is fine — skip sugar.</span><span class="lang-te">వేయించిన ఆహారం వద్దు, మైదా రొట్టె వద్దు, ప్యాకేజ్డ్ బిస్కెట్లు వద్దు, చక్కెర పానీయాలు వద్దు. క్యాంటీన్‌లో: వేయించినదానికి బదులు గ్రిల్డ్ ఎంచుకోండి, కర్రీ గ్రేవీ వదిలేయండి. చాయ్ పర్వాలేదు — చక్కెర వేయవద్దు.</span></p>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-icon">📏</div>
+          <h4><span class="lang-en">Track Progress Weekly</span><span class="lang-te">వారపు పురోగతి ట్రాక్ చేయండి</span></h4>
+          <p><span class="lang-en">Measure weight same day, same time (morning, after bathroom). Take waist measurement at navel. Take shirtless photos every 2 weeks.</span><span class="lang-te">అదే రోజు, అదే సమయంలో (ఉదయం, బాత్‌రూమ్ తర్వాత) బరువు కొలవండి. నాభి వద్ద నడుము కొలత తీసుకోండి. ప్రతి 2 వారాలకు ఒకసారి చొక్కా లేకుండా ఫోటోలు తీసుకోండి.</span></p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ======================== PHASES SECTION ======================== -->
+    <div class="section" id="tab-phases">
+      <div class="section-title"><span class="lang-en">90-Day Transformation Phases</span><span class="lang-te">90-రోజుల పరివర్తన దశలు</span></div>
+      <div class="section-desc"><span class="lang-en">Repeat the 30-day plan 3 times with increasing intensity each cycle</span><span class="lang-te">ప్రతి చక్రంలో పెరిగే తీవ్రతతో 30-రోజుల ప్లాన్‌ను 3 సార్లు పునరావృతం చేయండి</span></div>
+
+      <div class="progress-phases">
+        <div class="phase-card">
+          <div class="phase-num">01</div>
+          <div>
+            <div class="phase-title"><span class="lang-en">Cycle 1 — Foundation & Adaptation</span><span class="lang-te">చక్రం 1 — పునాది & అనుకూలత</span></div>
+            <div class="phase-days"><span class="lang-en">DAYS 1–30</span><span class="lang-te">రోజులు 1–30</span></div>
+            <div class="phase-body">
+              <span class="lang-en">Your body adapts to the new caloric deficit and protein load. Expect the biggest weight drop in this phase (2–4 kg is common). Focus on nailing the routine: consistent breakfast, packed lunch, early dinner. Learn the air fryer and prep rhythms. Expected result: 2–4 kg fat loss, noticeable bloat reduction, improved energy.</span>
+              <span class="lang-te">మీ శరీరం కొత్త కేలరీ లోటు మరియు ప్రొటీన్ లోడ్‌కు అనుకూలమవుతుంది. ఈ దశలో అతిపెద్ద బరువు తగ్గింపు ఆశించండి (2–4 kg సాధారణం). దినచర్య నేర్చుకోవడంపై దృష్టి పెట్టండి: స్థిరమైన అల్పాహారం, ప్యాక్ చేసిన లంచ్, త్వరగా రాత్రి భోజనం. ఎయిర్ ఫ్రయర్ నేర్చుకోండి. ఆశించిన ఫలితం: 2–4 kg కొవ్వు తగ్గింపు, వాపు తగ్గడం, మెరుగైన శక్తి.</span>
+            </div>
+          </div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-num">02</div>
+          <div>
+            <div class="phase-title"><span class="lang-en">Cycle 2 — Progression & Muscle Definition</span><span class="lang-te">చక్రం 2 — పురోగతి & కండర నిర్వచనం</span></div>
+            <div class="phase-days"><span class="lang-en">DAYS 31–60</span><span class="lang-te">రోజులు 31–60</span></div>
+            <div class="phase-body">
+              <span class="lang-en">Increase protein slightly: add 1 extra egg or 50g more soya 3x/week. Shift to Low-Carb dinners 4–5 days/week. Add at least 3 strength training sessions/week. Expected result: additional 2–3 kg fat loss, visible shoulder/back definition.</span>
+              <span class="lang-te">ప్రొటీన్ కొంచెం పెంచండి: వారానికి 3 సార్లు 1 అదనపు గుడ్డు లేదా 50g ఎక్కువ సోయా జోడించండి. వారానికి 4–5 రోజులు తక్కువ కార్బ్ రాత్రి భోజనానికి మారండి. వారానికి కనీసం 3 స్ట్రెంత్ ట్రెయినింగ్ సెషన్లు జోడించండి. ఆశించిన ఫలితం: అదనంగా 2–3 kg కొవ్వు తగ్గింపు, భుజం/వెన్ను నిర్వచనం కనుపించడం.</span>
+            </div>
+          </div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-num">03</div>
+          <div>
+            <div class="phase-title"><span class="lang-en">Cycle 3 — Peak Shred & V-Taper Finishing</span><span class="lang-te">చక్రం 3 — పీక్ శ్రెడ్ & వి-టేపర్ ముగింపు</span></div>
+            <div class="phase-days"><span class="lang-en">DAYS 61–90</span><span class="lang-te">రోజులు 61–90</span></div>
+            <div class="phase-body">
+              <span class="lang-en">Keep dinners light (salads/soups). Lunch is your biggest meal. Low-carb dinners 5–6 days/week. By Day 85–90, the V-taper will be visible. Expected result: total 6–9 kg fat loss, visible V-taper and muscle definition.</span>
+              <span class="lang-te">రాత్రి భోజనాలు తేలికగా ఉంచండి (సలాడ్లు/సూప్లు). లంచ్ మీ అతిపెద్ద భోజనం. వారానికి 5–6 రోజులు తక్కువ కార్బ్ రాత్రి భోజనాలు. 85–90 రోజు నాటికి వి-టేపర్ కనిపిస్తుంది. ఆశించిన ఫలితం: మొత్తం 6–9 kg కొవ్వు తగ్గింపు, స్పష్టమైన వి-టేపర్ మరియు కండర నిర్వచనం.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:28px;">
+        <strong><span class="lang-en">Expected Body at 90 Days:</span><span class="lang-te">90 రోజుల తర్వాత ఆశించిన శరీరం:</span></strong>
+        <span class="lang-en">Starting at 80kg, you can realistically reach 71–74kg with visible V-taper, defined shoulders, leaner waist, and improved overall muscle tone — all without expensive supplements or crash dieting.</span>
+        <span class="lang-te">80kg నుండి ప్రారంభించి, మీరు వాస్తవంగా 71–74kg చేరుకోవచ్చు — స్పష్టమైన వి-టేపర్, నిర్వచించిన భుజాలు, సన్నని నడుము, మరియు మెరుగైన కండర టోన్‌తో — ఖరీదైన సప్లిమెంట్లు లేదా క్రాష్ డైటింగ్ లేకుండా.</span>
+      </div>
+
+      <div class="callout" style="border-left-color:var(--accent3);background:rgba(0,212,255,0.05);">
+        <strong>💊 <span class="lang-en">Note on Supplements (Optional):</span><span class="lang-te">సప్లిమెంట్‌లపై గమనిక (ఐచ్ఛికం):</span></strong>
+        <span class="lang-en">You don't need any supplements to follow this plan. If budget allows and progress plateaus around Day 45+, whey protein (1 scoop post-workout) can help. Creatine monohydrate 5g/day is optional for strength gains. Food-first always.</span>
+        <span class="lang-te">ఈ ప్లాన్ అనుసరించడానికి మీకు ఏ సప్లిమెంట్లు అవసరం లేదు. బడ్జెట్ అనుమతిస్తే మరియు 45+ రోజుల తర్వాత పురోగతి ఆగిపోతే, వే ప్రొటీన్ (వ్యాయామం తర్వాత 1 స్కూప్) సహాయపడవచ్చు. క్రియాటిన్ మోనోహైడ్రేట్ 5g/రోజు శక్తి పెరుగుదలకు ఐచ్ఛికం. ఆహారం ఎల్లప్పుడూ ముందు.</span>
+      </div>
+    </div>
+
+    <script>
+      // ===== REMAINING DAYS DATA =====
+      const week2 = [
+        {id:'d8', day:'Monday', dayTe:'సోమవారం', meals:[
+          {type:'breakfast',en:'Masala Oats (60g oats, onion, tomato, peas, jeera, 2 scrambled eggs on side)',te:'మసాలా ఓట్స్ (60g ఓట్స్, ఉల్లి, టమాటో, బఠానీలు, జీలకర్ర, పక్కన 2 స్క్రాంబుల్డ్ గుడ్లు)',p:'26g',c:'60g',f:'9g',cal:'~480 kcal'},
+          {type:'lunch',en:'Chicken Club Sandwich (150g chicken, 2 bread slices, egg, lettuce, tomato, mustard)',te:'చికెన్ క్లబ్ శాండ్విచ్ (150g చికెన్, 2 రొట్టె ముక్కలు, గుడ్డు, లెట్యూస్, టమాటో, ఆవాలు)',p:'46g',c:'40g',f:'7g',cal:'~700 kcal'},
+          {type:'dinner',en:'Rajma Masala + 2 Rotis + Cucumber Raita',te:'రాజ్మా మసాలా + 2 రోటీలు + దోసకాయ రాయితా',p:'24g',c:'52g',f:'11g',cal:'~610 kcal'}
+        ],totalP:'96g',totalF:'27g',totalCal:'~1790'},
+        {id:'d9', day:'Tuesday', dayTe:'మంగళవారం', meals:[
+          {type:'breakfast',en:'Egg Bhurji (3 eggs, onion, tomato, spices) + 2 Whole Wheat Toast',te:'గుడ్డు భుర్జి (3 గుడ్లు, ఉల్లి, టమాటో, మసాలాలు) + 2 గోధుమ టోస్ట్',p:'26g',c:'32g',f:'5g',cal:'~450 kcal'},
+          {type:'lunch',en:'Soya Keema (75g dry soya, onion, peas, masala) + 2 Rotis + Onion Salad',te:'సోయా కీమా (75g పొడి సోయా, ఉల్లి, బఠానీలు, మసాలా) + 2 రోటీలు + ఉల్లి సలాడ్',p:'38g',c:'46g',f:'10g',cal:'~680 kcal'},
+          {type:'dinner',en:'Air-Grilled Paneer Continental Bowl (100g paneer, zucchini, bell peppers, herbs, 80g brown rice)',te:'ఎయిర్-గ్రిల్డ్ పన్నీర్ కాంటినెంటల్ బౌల్ (100g పన్నీర్, జుకీని, క్యాప్సికం, మూలికలు, 80g బ్రౌన్ రైస్)',p:'28g',c:'48g',f:'10g',cal:'~670 kcal'}
+        ],totalP:'92g',totalF:'25g',totalCal:'~1800'},
+        {id:'d10', day:'Wednesday', dayTe:'బుధవారం', meals:[
+          {type:'breakfast',en:'Overnight Oats (60g oats, milk, apple, chia 10g, honey)',te:'రాత్రిపూట ఓట్స్ (60g ఓట్స్, పాలు, ఆపిల్, చియా 10g, తేనె)',p:'16g',c:'65g',f:'10g',cal:'~430 kcal'},
+          {type:'lunch',en:'Air-Grilled Chicken Roti Roll (150g chicken, 2 rotis, green chutney, onion, lemon)',te:'ఎయిర్-గ్రిల్డ్ చికెన్ రోటి రోల్ (150g చికెన్, 2 రోటీలు, పచ్చి చట్నీ, ఉల్లి, నిమ్మ)',p:'40g',c:'46g',f:'7g',cal:'~720 kcal'},
+          {type:'dinner',en:'High-Protein Rajma Soup (200g cooked rajma, spinach, tomato, ginger-garlic, 1 egg poached)',te:'హై-ప్రొటీన్ రాజ్మా సూప్ (200g ఉడికించిన రాజ్మా, పాలకూర, టమాటో, అల్లం-వెల్లుల్లి, 1 పాచ్డ్ గుడ్డు)',p:'28g',c:'38g',f:'12g',cal:'~620 kcal'}
+        ],totalP:'84g',totalF:'29g',totalCal:'~1770'},
+        {id:'d11', day:'Thursday', dayTe:'గురువారం', meals:[
+          {type:'breakfast',en:'Oats-Egg Protein Pancakes (40g oats, 3 eggs, banana mashed, cinnamon)',te:'ఓట్స్-గుడ్డు ప్రొటీన్ పాన్‌కేక్‌లు (40g ఓట్స్, 3 గుడ్లు, నలగ్గొట్టిన అరటి, దాల్చినచెక్క)',p:'30g',c:'42g',f:'5g',cal:'~470 kcal'},
+          {type:'lunch',en:'Paneer Tikka Rice Bowl (120g paneer, 100g rice, onion, capsicum, tomato gravy)',te:'పన్నీర్ టిక్కా రైస్ బౌల్ (120g పన్నీర్, 100g అన్నం, ఉల్లి, క్యాప్సికం, టమాటో గ్రేవీ)',p:'32g',c:'62g',f:'9g',cal:'~760 kcal'},
+          {type:'dinner',en:'Soya Seekh Kebab Sandwich (75g soya, 2 bread, onion rings, mint chutney, cucumber)',te:'సోయా సీఖ్ కబాబ్ శాండ్విచ్ (75g సోయా, 2 రొట్టె, ఉల్లి వలయాలు, పుదీనా చట్నీ, దోసకాయ)',p:'32g',c:'38g',f:'8g',cal:'~580 kcal'}
+        ],totalP:'94g',totalF:'22g',totalCal:'~1810'},
+        {id:'d12', day:'Friday', dayTe:'శుక్రవారం', meals:[
+          {type:'breakfast',en:'Veggie Omelette (3 eggs, onion, tomato, capsicum, spinach) + 1 whole-wheat toast',te:'వెజీ ఆమ్లెట్ (3 గుడ్లు, ఉల్లి, టమాటో, క్యాప్సికం, పాలకూర) + 1 గోధుమ టోస్ట్',p:'28g',c:'20g',f:'5g',cal:'~380 kcal'},
+          {type:'lunch',en:'Grilled Chicken Power Salad (150g chicken, chickpeas 50g, cucumber, tomato, corn, lemon-garlic)',te:'గ్రిల్డ్ చికెన్ పవర్ సలాడ్ (150g చికెన్, సెనగలు 50g, దోసకాయ, టమాటో, మొక్కజొన్న, నిమ్మ-వెల్లుల్లి)',p:'42g',c:'38g',f:'12g',cal:'~680 kcal'},
+          {type:'dinner',en:'Rajma + Paneer Stuffed Paratha (100g rajma, 80g paneer, 2 parathas, low-fat curd)',te:'రాజ్మా + పన్నీర్ స్టఫ్డ్ పరాఠా (100g రాజ్మా, 80g పన్నీర్, 2 పరాఠాలు, తక్కువ కొవ్వు పెరుగు)',p:'30g',c:'52g',f:'10g',cal:'~740 kcal'}
+        ],totalP:'100g',totalF:'27g',totalCal:'~1800'},
+        {id:'d13', day:'Saturday', dayTe:'శనివారం', meals:[
+          {type:'breakfast',en:'Overnight Oats Parfait (60g oats, pomegranate, mixed nuts 15g, milk, honey)',te:'రాత్రిపూట ఓట్స్ పార్ఫేట్ (60g ఓట్స్, దానిమ్మ, మిక్స్ నట్స్ 15g, పాలు, తేనె)',p:'16g',c:'62g',f:'9g',cal:'~440 kcal'},
+          {type:'lunch',en:'Soya + Paneer Power Bowl (50g soya, 80g paneer, 100g rice, stir-fried veggies)',te:'సోయా + పన్నీర్ పవర్ బౌల్ (50g సోయా, 80g పన్నీర్, 100g అన్నం, స్టర్-ఫ్రైడ్ కూరగాయలు)',p:'48g',c:'56g',f:'8g',cal:'~780 kcal'},
+          {type:'dinner',en:'Egg + Chicken Roti Roll (2 eggs, 100g chicken, 2 rotis, onion, green chutney, lemon)',te:'గుడ్డు + చికెన్ రోటి రోల్ (2 గుడ్లు, 100g చికెన్, 2 రోటీలు, ఉల్లి, పచ్చి చట్నీ, నిమ్మ)',p:'42g',c:'40g',f:'8g',cal:'~570 kcal'}
+        ],totalP:'106g',totalF:'25g',totalCal:'~1790'},
+        {id:'d14', day:'Sunday', dayTe:'ఆదివారం', meals:[
+          {type:'breakfast',en:'Savoury Oats Bowl (50g oats, 2 eggs poached on top, onion, tomato, spinach)',te:'సేవరీ ఓట్స్ బౌల్ (50g ఓట్స్, పైన 2 పాచ్డ్ గుడ్లు, ఉల్లి, టమాటో, పాలకూర)',p:'28g',c:'50g',f:'7g',cal:'~460 kcal'},
+          {type:'lunch',en:'Continental Herb Chicken (150g chicken, thyme/oregano, air-grilled) + Roasted Veggies + 80g brown rice',te:'కాంటినెంటల్ హెర్బ్ చికెన్ (150g చికెన్, థైమ్/ఒరేగానో, ఎయిర్-గ్రిల్డ్) + రోస్టెడ్ కూరగాయలు + 80g బ్రౌన్ రైస్',p:'42g',c:'50g',f:'10g',cal:'~740 kcal'},
+          {type:'dinner',en:'Rajma Dal + 1 Roti + Tomato Salad with lemon',te:'రాజ్మా డాల్ + 1 రోటి + నిమ్మతో టమాటో సలాడ్',p:'22g',c:'42g',f:'12g',cal:'~600 kcal'}
+        ],totalP:'92g',totalF:'29g',totalCal:'~1800'}
+      ];
+
+      const week3 = [
+        {id:'d15', day:'Monday', dayTe:'సోమవారం', meals:[
+          {type:'breakfast',en:'4 Boiled Eggs (2 whole + 2 whites) + Oats with milk and apple (50g oats)',te:'4 ఉడికించిన గుడ్లు (2 మొత్తం + 2 వైట్స్) + పాలు మరియు ఆపిల్‌తో ఓట్స్ (50g)',p:'34g',c:'50g',f:'7g',cal:'~490 kcal'},
+          {type:'lunch',en:'Soya + Chicken Masala Rice Bowl (50g soya, 100g chicken, 80g rice, mixed veg)',te:'సోయా + చికెన్ మసాలా రైస్ బౌల్ (50g సోయా, 100g చికెన్, 80g అన్నం, మిక్స్ కూరగాయలు)',p:'52g',c:'52g',f:'8g',cal:'~800 kcal'},
+          {type:'dinner',en:'Paneer Tikka Salad LOW CARB (120g paneer air-fried, cucumber, tomato, onion, lemon-mint)',te:'పన్నీర్ టిక్కా సలాడ్ తక్కువ కార్బ్ (120g ఎయిర్-ఫ్రైడ్ పన్నీర్, దోసకాయ, టమాటో, ఉల్లి, నిమ్మ-పుదీనా)',p:'28g',c:'14g',f:'7g',cal:'~490 kcal'}
+        ],totalP:'114g',totalF:'22g',totalCal:'~1780'},
+        {id:'d16', day:'Tuesday', dayTe:'మంగళవారం', meals:[
+          {type:'breakfast',en:'High-Protein Overnight Oats (60g oats, 2 egg whites added, milk, chia, banana)',te:'హై-ప్రొటీన్ రాత్రిపూట ఓట్స్ (60g ఓట్స్, 2 గుడ్డు వైట్లు కలిపిన, పాలు, చియా, అరటి)',p:'26g',c:'60g',f:'9g',cal:'~460 kcal'},
+          {type:'lunch',en:'Double Chicken Sandwich (200g chicken, 2 whole wheat bread, lettuce, tomato, mustard, 1 egg)',te:'డబుల్ చికెన్ శాండ్విచ్ (200g చికెన్, 2 గోధుమ రొట్టె, లెట్యూస్, టమాటో, ఆవాలు, 1 గుడ్డు)',p:'56g',c:'34g',f:'6g',cal:'~740 kcal'},
+          {type:'dinner',en:'Rajma + Soya Chunk Protein Soup (100g rajma, 40g soya, spinach, tomato) — no rice',te:'రాజ్మా + సోయా చంక్ ప్రొటీన్ సూప్ (100g రాజ్మా, 40g సోయా, పాలకూర, టమాటో) — అన్నం వద్దు',p:'32g',c:'28g',f:'12g',cal:'~560 kcal'}
+        ],totalP:'114g',totalF:'27g',totalCal:'~1760'},
+        {id:'d17', day:'Wednesday', dayTe:'బుధవారం', meals:[
+          {type:'breakfast',en:'Oats-Egg Power Chilla (50g oats, 3 eggs, spinach, onion, chilli) + low-fat curd',te:'ఓట్స్-గుడ్డు పవర్ చిల్లా (50g ఓట్స్, 3 గుడ్లు, పాలకూర, ఉల్లి, మిర్చి) + తక్కువ కొవ్వు పెరుగు',p:'32g',c:'40g',f:'7g',cal:'~460 kcal'},
+          {type:'lunch',en:'Paneer + Soya Stuffed Roti (80g paneer, 50g soya, 2 rotis, chilli chutney)',te:'పన్నీర్ + సోయా స్టఫ్డ్ రోటి (80g పన్నీర్, 50g సోయా, 2 రోటీలు, మిర్చి చట్నీ)',p:'44g',c:'44g',f:'8g',cal:'~720 kcal'},
+          {type:'dinner',en:'Grilled Chicken Salad LOW CARB (150g chicken, mixed greens, tomato, cucumber, capsicum)',te:'గ్రిల్డ్ చికెన్ సలాడ్ తక్కువ కార్బ్ (150g చికెన్, మిక్స్ ఆకుకూరలు, టమాటో, దోసకాయ, క్యాప్సికం)',p:'40g',c:'12g',f:'8g',cal:'~620 kcal'}
+        ],totalP:'116g',totalF:'23g',totalCal:'~1800'},
+        {id:'d18', day:'Thursday', dayTe:'గురువారం', meals:[
+          {type:'breakfast',en:'Loaded Egg Sandwich (3 eggs, 2 bread, spinach, tomato, onion, mustard)',te:'లోడెడ్ గుడ్డు శాండ్విచ్ (3 గుడ్లు, 2 రొట్టె, పాలకూర, టమాటో, ఉల్లి, ఆవాలు)',p:'28g',c:'36g',f:'6g',cal:'~460 kcal'},
+          {type:'lunch',en:'Rajma Masala Rice (150g cooked rajma, 100g rice, masala, low-fat curd side)',te:'రాజ్మా మసాలా రైస్ (150g ఉడికించిన రాజ్మా, 100g అన్నం, మసాలా, తక్కువ కొవ్వు పెరుగు)',p:'24g',c:'66g',f:'12g',cal:'~680 kcal'},
+          {type:'dinner',en:'Soya Chunk Continental Bowl (75g soya, air-roasted veggies, herbs, lemon, no rice)',te:'సోయా చంక్ కాంటినెంటల్ బౌల్ (75g సోయా, ఎయిర్-రోస్టెడ్ కూరగాయలు, మూలికలు, నిమ్మ, అన్నం వద్దు)',p:'38g',c:'22g',f:'10g',cal:'~650 kcal'}
+        ],totalP:'90g',totalF:'28g',totalCal:'~1790'},
+        {id:'d19', day:'Friday', dayTe:'శుక్రవారం', meals:[
+          {type:'breakfast',en:'Overnight Oats (60g oats, milk, mixed berries, chia 10g, 2 boiled eggs on side)',te:'రాత్రిపూట ఓట్స్ (60g ఓట్స్, పాలు, మిక్స్ బెర్రీలు, చియా 10g, పక్కన 2 ఉడికించిన గుడ్లు)',p:'30g',c:'60g',f:'10g',cal:'~500 kcal'},
+          {type:'lunch',en:'Spicy Chicken Kathi Roll (150g chicken, 2 rotis, onion, green chutney, egg spread)',te:'మసాలా చికెన్ కాఠీ రోల్ (150g చికెన్, 2 రోటీలు, ఉల్లి, పచ్చి చట్నీ, గుడ్డు స్ప్రెడ్)',p:'44g',c:'44g',f:'7g',cal:'~720 kcal'},
+          {type:'dinner',en:'Paneer + Rajma Combo Bowl (80g paneer, 100g rajma, stir-fried veggies, no rice)',te:'పన్నీర్ + రాజ్మా కాంబో బౌల్ (80g పన్నీర్, 100g రాజ్మా, స్టర్-ఫ్రైడ్ కూరగాయలు, అన్నం వద్దు)',p:'34g',c:'26g',f:'10g',cal:'~580 kcal'}
+        ],totalP:'108g',totalF:'27g',totalCal:'~1800'},
+        {id:'d20', day:'Saturday', dayTe:'శనివారం', meals:[
+          {type:'breakfast',en:'Egg Oats Power Bowl (3 eggs scrambled, 50g oats cooked, spinach, banana, milk)',te:'గుడ్డు ఓట్స్ పవర్ బౌల్ (3 స్క్రాంబుల్డ్ గుడ్లు, 50g ఉడికించిన ఓట్స్, పాలకూర, అరటి, పాలు)',p:'34g',c:'54g',f:'7g',cal:'~500 kcal'},
+          {type:'lunch',en:'Soya + Paneer Rice Bowl (50g soya, 80g paneer, 100g rice, capsicum, peas)',te:'సోయా + పన్నీర్ రైస్ బౌల్ (50g సోయా, 80g పన్నీర్, 100g అన్నం, క్యాప్సికం, బఠానీలు)',p:'46g',c:'60g',f:'8g',cal:'~800 kcal'},
+          {type:'dinner',en:'Herb Grilled Chicken Salad (150g chicken, mixed greens, cherry tomatoes, lemon-herb)',te:'హెర్బ్ గ్రిల్డ్ చికెన్ సలాడ్ (150g చికెన్, మిక్స్ ఆకుకూరలు, చెర్రీ టమాటోలు, నిమ్మ-మూలికలు)',p:'40g',c:'12g',f:'8g',cal:'~500 kcal'}
+        ],totalP:'120g',totalF:'23g',totalCal:'~1800'},
+        {id:'d21', day:'Sunday', dayTe:'ఆదివారం', meals:[
+          {type:'breakfast',en:'Overnight Oats (60g, mixed fruit, chia, milk, honey) + black coffee',te:'రాత్రిపూట ఓట్స్ (60g, మిక్స్ పండు, చియా, పాలు, తేనె) + బ్లాక్ కాఫీ',p:'16g',c:'65g',f:'10g',cal:'~430 kcal'},
+          {type:'lunch',en:'Rajma Tikki Sandwich (100g rajma patty, 2 whole wheat bread, onion, tomato, mustard-coriander)',te:'రాజ్మా టిక్కీ శాండ్విచ్ (100g రాజ్మా పాటి, 2 గోధుమ రొట్టె, ఉల్లి, టమాటో, ఆవాలు-కొత్తిమీర)',p:'24g',c:'52g',f:'10g',cal:'~640 kcal'},
+          {type:'dinner',en:'Chicken + Paneer Stir-Fry Bowl (100g chicken, 80g paneer, capsicum, onion, soy-lime, 80g rice)',te:'చికెన్ + పన్నీర్ స్టర్-ఫ్రై బౌల్ (100g చికెన్, 80g పన్నీర్, క్యాప్సికం, ఉల్లి, సోయా-నిమ్మ, 80g అన్నం)',p:'48g',c:'50g',f:'7g',cal:'~720 kcal'}
+        ],totalP:'88g',totalF:'27g',totalCal:'~1790'}
+      ];
+
+      const week4 = [
+        {id:'d22', day:'Monday', dayTe:'సోమవారం', meals:[
+          {type:'breakfast',en:'3-Egg Scramble + Oats (50g) with milk and apple slices',te:'3-గుడ్డు స్క్రాంబుల్ + ఓట్స్ (50g) పాలు మరియు ఆపిల్ ముక్కలతో',p:'32g',c:'52g',f:'7g',cal:'~490 kcal'},
+          {type:'lunch',en:'Soya + Chicken Roti Roll (50g soya, 100g chicken, 2 rotis, green chutney, onion)',te:'సోయా + చికెన్ రోటి రోల్ (50g సోయా, 100g చికెన్, 2 రోటీలు, పచ్చి చట్నీ, ఉల్లి)',p:'58g',c:'42g',f:'8g',cal:'~780 kcal'},
+          {type:'dinner',en:'Paneer Tikka Salad (120g paneer, mixed greens, tomato, onion, cucumber, lemon-mint)',te:'పన్నీర్ టిక్కా సలాడ్ (120g పన్నీర్, మిక్స్ ఆకుకూరలు, టమాటో, ఉల్లి, దోసకాయ, నిమ్మ-పుదీనా)',p:'30g',c:'12g',f:'8g',cal:'~520 kcal'}
+        ],totalP:'120g',totalF:'23g',totalCal:'~1790'},
+        {id:'d23', day:'Tuesday', dayTe:'మంగళవారం', meals:[
+          {type:'breakfast',en:'Overnight Oats (60g, 2 egg whites mixed in, banana, chia, milk)',te:'రాత్రిపూట ఓట్స్ (60g, 2 గుడ్డు వైట్లు కలిపిన, అరటి, చియా, పాలు)',p:'26g',c:'60g',f:'9g',cal:'~460 kcal'},
+          {type:'lunch',en:'Grilled Chicken Rice (200g chicken, 100g rice, onion-tomato masala, cucumber raita)',te:'గ్రిల్డ్ చికెన్ రైస్ (200g చికెన్, 100g అన్నం, ఉల్లి-టమాటో మసాలా, దోసకాయ రాయితా)',p:'52g',c:'60g',f:'8g',cal:'~800 kcal'},
+          {type:'dinner',en:'Rajma Soya Soup (100g rajma, 50g soya, spinach, tomato, ginger, no rice)',te:'రాజ్మా సోయా సూప్ (100g రాజ్మా, 50g సోయా, పాలకూర, టమాటో, అల్లం, అన్నం వద్దు)',p:'34g',c:'24g',f:'11g',cal:'~520 kcal'}
+        ],totalP:'112g',totalF:'28g',totalCal:'~1780'},
+        {id:'d24', day:'Wednesday', dayTe:'బుధవారం', meals:[
+          {type:'breakfast',en:'3-Egg Sandwich (whole wheat, spinach, tomato, mustard) + black coffee',te:'3-గుడ్డు శాండ్విచ్ (గోధుమ, పాలకూర, టమాటో, ఆవాలు) + బ్లాక్ కాఫీ',p:'28g',c:'36g',f:'6g',cal:'~460 kcal'},
+          {type:'lunch',en:'Paneer + Soya Power Bowl (100g paneer, 60g soya, 80g rice, capsicum, peas)',te:'పన్నీర్ + సోయా పవర్ బౌల్ (100g పన్నీర్, 60g సోయా, 80g అన్నం, క్యాప్సికం, బఠానీలు)',p:'56g',c:'54g',f:'8g',cal:'~840 kcal'},
+          {type:'dinner',en:'Air-Grilled Chicken Salad (150g chicken, cucumber, tomato, corn, capsicum, lemon-garlic)',te:'ఎయిర్-గ్రిల్డ్ చికెన్ సలాడ్ (150g చికెన్, దోసకాయ, టమాటో, మొక్కజొన్న, క్యాప్సికం, నిమ్మ-వెల్లుల్లి)',p:'40g',c:'16g',f:'8g',cal:'~500 kcal'}
+        ],totalP:'124g',totalF:'22g',totalCal:'~1800'},
+        {id:'d25', day:'Thursday', dayTe:'గురువారం', meals:[
+          {type:'breakfast',en:'Oats Chilla (50g oats) + 2 boiled eggs + low-fat curd 100g',te:'ఓట్స్ చిల్లా (50g ఓట్స్) + 2 ఉడికించిన గుడ్లు + తక్కువ కొవ్వు పెరుగు 100g',p:'28g',c:'44g',f:'7g',cal:'~440 kcal'},
+          {type:'lunch',en:'Double Chicken Club Sandwich (200g chicken, 2 bread, egg, lettuce, tomato, mustard)',te:'డబుల్ చికెన్ క్లబ్ శాండ్విచ్ (200g చికెన్, 2 రొట్టె, గుడ్డు, లెట్యూస్, టమాటో, ఆవాలు)',p:'56g',c:'36g',f:'6g',cal:'~740 kcal'},
+          {type:'dinner',en:'Rajma + Paneer No-Rice Bowl (100g rajma, 80g paneer, spinach, tomato masala)',te:'రాజ్మా + పన్నీర్ నో-రైస్ బౌల్ (100g రాజ్మా, 80g పన్నీర్, పాలకూర, టమాటో మసాలా)',p:'30g',c:'24g',f:'10g',cal:'~610 kcal'}
+        ],totalP:'114g',totalF:'23g',totalCal:'~1790'},
+        {id:'d26', day:'Friday', dayTe:'శుక్రవారం', meals:[
+          {type:'breakfast',en:'Overnight Oats (60g, chia, banana, milk) + 1 boiled egg',te:'రాత్రిపూట ఓట్స్ (60g, చియా, అరటి, పాలు) + 1 ఉడికించిన గుడ్డు',p:'22g',c:'62g',f:'10g',cal:'~460 kcal'},
+          {type:'lunch',en:'Soya + Chicken Rice Bowl (60g soya, 120g chicken, 100g rice, veggies, masala)',te:'సోయా + చికెన్ రైస్ బౌల్ (60g సోయా, 120g చికెన్, 100g అన్నం, కూరగాయలు, మసాలా)',p:'62g',c:'58g',f:'8g',cal:'~840 kcal'},
+          {type:'dinner',en:'Paneer Tomato Soup (100g paneer cubes, tomato, ginger, garlic, spices)',te:'పన్నీర్ టమాటో సూప్ (100g పన్నీర్ ముక్కలు, టమాటో, అల్లం, వెల్లుల్లి, మసాలాలు)',p:'24g',c:'18g',f:'8g',cal:'~480 kcal'}
+        ],totalP:'108g',totalF:'26g',totalCal:'~1780'},
+        {id:'d27', day:'Saturday', dayTe:'శనివారం', meals:[
+          {type:'breakfast',en:'Egg Frankie Roll (3 eggs, 2 rotis, capsicum, onion, light schezwan)',te:'గుడ్డు ఫ్రాంకీ రోల్ (3 గుడ్లు, 2 రోటీలు, క్యాప్సికం, ఉల్లి, తేలికైన చెజ్వాన్)',p:'30g',c:'44g',f:'7g',cal:'~520 kcal'},
+          {type:'lunch',en:'Grilled Chicken Power Salad (200g chicken, chickpeas 50g, greens, lemon-garlic)',te:'గ్రిల్డ్ చికెన్ పవర్ సలాడ్ (200g చికెన్, సెనగలు 50g, ఆకుకూరలు, నిమ్మ-వెల్లుల్లి)',p:'58g',c:'30g',f:'10g',cal:'~720 kcal'},
+          {type:'dinner',en:'Rajma Rice (150g rajma cooked, 80g rice, light masala)',te:'రాజ్మా రైస్ (150g ఉడికించిన రాజ్మా, 80g అన్నం, తేలికైన మసాలా)',p:'22g',c:'56g',f:'11g',cal:'~560 kcal'}
+        ],totalP:'110g',totalF:'28g',totalCal:'~1800'},
+        {id:'d28', day:'Sunday', dayTe:'ఆదివారం', meals:[
+          {type:'breakfast',en:'Savoury Oats (50g) with 3 poached eggs, spinach, tomato',te:'సేవరీ ఓట్స్ (50g) 3 పాచ్డ్ గుడ్లు, పాలకూర, టమాటోతో',p:'32g',c:'50g',f:'7g',cal:'~480 kcal'},
+          {type:'lunch',en:'Paneer + Chicken Roti Roll (80g paneer, 100g chicken, 2 rotis, chutney, onion)',te:'పన్నీర్ + చికెన్ రోటి రోల్ (80g పన్నీర్, 100g చికెన్, 2 రోటీలు, చట్నీ, ఉల్లి)',p:'52g',c:'44g',f:'8g',cal:'~780 kcal'},
+          {type:'dinner',en:'Soya Chunk Salad (75g soya, cucumber, tomato, onion, lemon-cumin) — clean light dinner',te:'సోయా చంక్ సలాడ్ (75g సోయా, దోసకాయ, టమాటో, ఉల్లి, నిమ్మ-జీలకర్ర) — తేలికైన రాత్రి భోజనం',p:'36g',c:'16g',f:'8g',cal:'~530 kcal'}
+        ],totalP:'120g',totalF:'23g',totalCal:'~1790'},
+        {id:'d29', day:'Monday', dayTe:'సోమవారం', meals:[
+          {type:'breakfast',en:'Overnight Oats Supreme (60g, chia 10g, milk, banana, 2 boiled eggs side)',te:'రాత్రిపూట ఓట్స్ సుప్రీమ్ (60g, చియా 10g, పాలు, అరటి, పక్కన 2 ఉడికించిన గుడ్లు)',p:'30g',c:'62g',f:'10g',cal:'~500 kcal'},
+          {type:'lunch',en:'Chicken Paneer Rice Bowl (120g chicken, 80g paneer, 100g rice, stir-fried veggies)',te:'చికెన్ పన్నీర్ రైస్ బౌల్ (120g చికెన్, 80g పన్నీర్, 100g అన్నం, స్టర్-ఫ్రైడ్ కూరగాయలు)',p:'58g',c:'60g',f:'8g',cal:'~860 kcal'},
+          {type:'dinner',en:'Rajma Salad (100g rajma cooked, cucumber, tomato, onion, lemon-chaat masala)',te:'రాజ్మా సలాడ్ (100g ఉడికించిన రాజ్మా, దోసకాయ, టమాటో, ఉల్లి, నిమ్మ-చాట్ మసాలా)',p:'14g',c:'28g',f:'9g',cal:'~440 kcal'}
+        ],totalP:'102g',totalF:'27g',totalCal:'~1800'},
+        {id:'d30', day:'Tuesday — FINAL DAY 🏆', dayTe:'మంగళవారం — చివరి రోజు 🏆', meals:[
+          {type:'breakfast',en:'3-Egg Scramble + Oats (50g) + banana + black coffee — Champion\'s Breakfast 🏆',te:'3-గుడ్డు స్క్రాంబుల్ + ఓట్స్ (50g) + అరటి + బ్లాక్ కాఫీ — చాంపియన్ అల్పాహారం 🏆',p:'32g',c:'54g',f:'7g',cal:'~490 kcal'},
+          {type:'lunch',en:'Ultimate Grilled Chicken Salad (200g chicken, mixed greens, chickpeas 50g, tomato, cucumber, lemon-garlic)',te:'అల్టిమేట్ గ్రిల్డ్ చికెన్ సలాడ్ (200g చికెన్, మిక్స్ ఆకుకూరలు, సెనగలు 50g, టమాటో, దోసకాయ, నిమ్మ-వెల్లుల్లి)',p:'60g',c:'30g',f:'12g',cal:'~740 kcal'},
+          {type:'dinner',en:'Paneer + Soya Protein Soup (100g paneer, 50g soya, tomato, spinach, ginger, spices)',te:'పన్నీర్ + సోయా ప్రొటీన్ సూప్ (100g పన్నీర్, 50g సోయా, టమాటో, పాలకూర, అల్లం, మసాలాలు)',p:'42g',c:'18g',f:'8g',cal:'~560 kcal'}
+        ],totalP:'134g',totalF:'27g',totalCal:'~1790'}
+      ];
+
+      const mealTypeLabel = {
+        breakfast: {en:'Breakfast', te:'అల్పాహారం'},
+        lunch: {en:'Lunch', te:'మధ్యాహ్న భోజనం'},
+        dinner: {en:'Dinner', te:'రాత్రి భోజనం'}
+      };
+
+      function buildWeekDays(data, containerId) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        let html = '';
+        data.forEach(day => {
+          let mealsHtml = '';
+          day.meals.forEach(meal => {
+            mealsHtml += `
+        <div class="meal-row">
+          <div class="meal-label ${meal.type}">
+            <span class="lang-en">${mealTypeLabel[meal.type].en}</span>
+            <span class="lang-te">${mealTypeLabel[meal.type].te}</span>
+          </div>
+          <div>
+            <div class="meal-name">
+              <span class="lang-en">${meal.en}</span>
+              <span class="lang-te">${meal.te}</span>
+            </div>
+            <div class="meal-macros">
+              <span class="macro-pill p">Protein: ${meal.p}</span>
+              <span class="macro-pill c">Carbs: ${meal.c}</span>
+              <span class="macro-pill f">Fiber: ${meal.f}</span>
+              <span class="macro-pill cal">${meal.cal}</span>
+            </div>
+          </div>
+        </div>`;
+          });
+          html += `
+      <div class="day-card" id="${day.id}">
+        <div class="day-header" onclick="toggleDay('${day.id}')">
+          <div class="day-num">${day.id.replace('d','').padStart(2,'0')}</div>
+          <div class="day-name">
+            <span class="lang-en">${day.day} · ${day.meals.map(m=>m.en.split('(')[0].trim()).join(' + ')}</span>
+            <span class="lang-te">${day.dayTe} · ${day.meals.map(m=>m.te.split('(')[0].trim()).join(' + ')}</span>
+          </div>
+          <div class="day-cals">${day.totalCal} kcal</div>
+          <div class="day-arrow">▼</div>
+        </div>
+        <div class="day-body">
+          ${mealsHtml}
+          <div class="day-totals">
+            <div class="total-chip prot">Protein: <span>${day.totalP}</span></div>
+            <div class="total-chip fibs">Fiber: <span>${day.totalF}</span></div>
+            <div class="total-chip cals">Calories: <span>${day.totalCal}</span></div>
+          </div>
+        </div>
+      </div>`;
+        });
+        container.innerHTML = html;
+      }
+
+      buildWeekDays(week2, 'week2-days');
+      buildWeekDays(week3, 'week3-days');
+      buildWeekDays(week4, 'week4-days');
+
+      // ===== TAB SWITCHING =====
+      function switchTab(tab, btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById('tab-' + tab).classList.add('active');
+        btn.classList.add('active');
+      }
+
+      // ===== DAY TOGGLE =====
+      function toggleDay(id) {
+        document.getElementById(id).classList.toggle('open');
+      }
+
+      // ===== THEME TOGGLE =====
+      function toggleTheme() {
+        const html = document.documentElement;
+        const btn = document.getElementById('theme-btn');
+        const isLight = html.getAttribute('data-theme') === 'light';
+        if (isLight) {
+          html.removeAttribute('data-theme');
+          btn.querySelector('.icon').textContent = '☀️';
+        } else {
+          html.setAttribute('data-theme', 'light');
+          btn.querySelector('.icon').textContent = '🌙';
+        }
+      }
+
+      // ===== LANGUAGE TOGGLE =====
+      let isTeluguActive = false;
+      function toggleLang() {
+        const body = document.body;
+        const label = document.getElementById('lang-label');
+        isTeluguActive = !isTeluguActive;
+        if (isTeluguActive) {
+          body.classList.add('telugu');
+          label.textContent = 'English';
+        } else {
+          body.classList.remove('telugu');
+          label.textContent = 'తెలుగు';
+        }
+      }
+
+      // Open Day 1 by default
+      document.getElementById('d1').classList.add('open');
+    </script>
+  </body>
+</html>
